@@ -2,7 +2,7 @@
 <html lang="az">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Aksiz Skaner</title>
 <meta name="claude:search" content="Aksiz markalarının seriya və nömrəsini telefon kamerası ilə oxuyan oflayn skaner. Hər markaya içkinin adı və həcmi yazılır, markadakı həcm kateqoriyası yoxlanır, başqa siyahılardakı təkrarlar tutulur. Adlı siyahılar saxlanır və Excel faylına çıxarılır. Açıq fon, bayraq rəngləri: mavi düymələr, yaşıl və qırmızı işarələr, altda Skan, Siyahı və Siyahılar bölmələri. Excise stamp scanner, OCR inventory list.">
 <meta name="theme-color" content="#F5F8FA" media="(prefers-color-scheme: light)">
@@ -20,6 +20,7 @@
 :root[data-theme=dark]{color-scheme:dark;--bg:#0B141B;--card:#121E27;--input:#0E1820;--line:#1F2E3A;--ib:#2B3D4B;--ink:#E8F0F5;--mut:#93A6B5;--pri:#38B6E8;--on:#04202D;--link:#5CCBF2;--code:#5CCBF2;--acc:#FF6B7A;--accbg:#3A1820;--mutbg:#1A2731;--ok:#4CC35B;--oktx:#6FD07B;--okbg:#13291B;--cam:#05090D;--shadow:none}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
+html{touch-action:pan-x pan-y}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 button,.btn{font:inherit;font-weight:600;font-size:16px;min-height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--ib);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,background-color .15s ease}
@@ -1607,6 +1608,8 @@ async function startEngine() {
 }
 
 /* ---------- Başlanğıc ---------- */
+/* Səhifəni iki barmaqla böyütmək olmasın: iPhone «user-scalable=no»-nu saymır, onun öz jest hadisələri dayandırılır */
+for (const t of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(t, e => e.preventDefault(), { passive: false });
 loadDB();
 saveDB();
 $('#btnAuto').setAttribute('aria-pressed', String(db.auto));

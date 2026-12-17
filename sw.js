@@ -1,6 +1,6 @@
 /* Aksiz Skaner — oflayn iş üçün service worker.
    Qabıq faylları quraşdırmada, böyük model faylları ilk istifadədə keşə yazılır. */
-const VERSION = 'aksiz-skaner-v6';
+const VERSION = 'aksiz-skaner-v7';
 const SHELL = [
   './',
   'index.html',
