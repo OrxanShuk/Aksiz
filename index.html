@@ -1127,7 +1127,19 @@ $('#eDel').onclick = () => { $('#dlgEdit').close(); removeItem(editCtx.id); };
 $('#btnManual').onclick = () => openEdit('add');
 
 /* ---------- Kamera ---------- */
-const vid = $('#vid'), camBox = $('#cam'), aim = $('#aim');
+let vid = $('#vid');
+const camBox = $('#cam'), aim = $('#aim');
+/* iOS 27-də kamera axını ikinci dəfə eyni <video> elementinə verilsə, Safari görüntünü kiçik çəkir və
+   kənarlarda qara zolaq qalır (WebKit xətası 330932). Ona görə kamera hər açılanda təzə element qoyulur. */
+function newVideo() {
+  const v = document.createElement('video');
+  v.id = 'vid'; v.muted = true; v.autoplay = true; v.playsInline = true;
+  for (const a of ['playsinline', 'muted', 'autoplay']) v.setAttribute(a, '');
+  v.addEventListener('loadedmetadata', fitVideo);
+  v.addEventListener('resize', fitVideo);
+  vid.replaceWith(v);
+  vid = v;
+}
 const cam = { st: null, track: null, on: false, paused: false, timer: 0, hist: [], ignore: '', ignoreUntil: 0, cand: null, torch: false, resume: false, gen: 0 };
 const roiC = document.createElement('canvas');
 function setStatus(t, bad) { const s = $('#status'); s.textContent = t; s.classList.toggle('bad', !!bad); }
@@ -1140,6 +1152,7 @@ async function camStart() {
     const st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
     if (view !== 'skan') { st.getTracks().forEach(t => t.stop()); cam.resume = true; return; }
     cam.st = st; cam.track = st.getVideoTracks()[0];
+    newVideo();
     vid.srcObject = st;
     await vid.play().catch(() => {});
     fitVideo();
@@ -1187,8 +1200,8 @@ function fitVideo() {
   const vw = vid.videoWidth, vh = vid.videoHeight, cw = camBox.clientWidth, ch = camBox.clientHeight;
   if (!vw || !vh || !cw || !ch) return;
   const s = Math.max(cw / vw, ch / vh), w = Math.ceil(vw * s), h = Math.ceil(vh * s);
-  vid.style.width = w + 'px'; vid.style.height = h + 'px';
-  vid.style.left = Math.round((cw - w) / 2) + 'px'; vid.style.top = Math.round((ch - h) / 2) + 'px';
+  const st = vid.style, W = w + 'px', H = h + 'px', L = Math.round((cw - w) / 2) + 'px', T = Math.round((ch - h) / 2) + 'px';
+  if (st.width !== W || st.height !== H || st.left !== L || st.top !== T) { st.width = W; st.height = H; st.left = L; st.top = T; }
 }
 vid.addEventListener('loadedmetadata', fitVideo);
 vid.addEventListener('resize', fitVideo);
@@ -1211,6 +1224,7 @@ function grabROI(ext) {
 }
 async function loop() {
   if (!cam.on || cam.paused) return;
+  fitVideo();
   if (!ocr.ready()) { cam.timer = setTimeout(loop, 400); return; }
   const gen = cam.gen;
   let r = null;
