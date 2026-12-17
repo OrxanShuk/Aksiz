@@ -1,6 +1,6 @@
 /* Aksiz Skaner — oflayn iş üçün service worker.
    Qabıq faylları quraşdırmada, böyük model faylları ilk istifadədə keşə yazılır. */
-const VERSION = 'aksiz-skaner-v5';
+const VERSION = 'aksiz-skaner-v6';
 const SHELL = [
   './',
   'index.html',
@@ -9,10 +9,6 @@ const SHELL = [
   'icons/icon-512.png',
   'icons/maskable-512.png',
   'icons/apple-touch-icon.png',
-  'fonts/literata-latin-400-normal.woff2',
-  'fonts/literata-latin-600-normal.woff2',
-  'fonts/literata-latin-ext-400-normal.woff2',
-  'fonts/literata-latin-ext-600-normal.woff2',
   'vendor/ort.wasm.min.js',
   'vendor/ort-wasm-simd-threaded.mjs',
   'vendor/xlsx.mini.min.js'
