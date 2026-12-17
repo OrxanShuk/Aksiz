@@ -1,6 +1,6 @@
 /* Aksiz Skaner — oflayn iş üçün service worker.
    Qabıq faylları quraşdırmada, böyük model faylları ilk istifadədə keşə yazılır. */
-const VERSION = 'aksiz-skaner-v1';
+const VERSION = 'aksiz-skaner-v2';
 const SHELL = [
   './',
   'index.html',
@@ -25,7 +25,8 @@ const BIG = ['vendor/ort-wasm-simd-threaded.wasm', 'models/det.onnx', 'models/cl
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    await cache.addAll(SHELL);
+    /* cache: 'reload' — brauzerin öz keşindəki köhnə faylı yox, serverdəki yenisini götür */
+    await cache.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })));
     for (const url of BIG) {
       const old = await caches.match(url, { ignoreSearch: true });
       if (old) await cache.put(url, old);

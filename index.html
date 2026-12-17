@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aksiz Skaner</title>
-<meta name="claude:search" content="Aksiz markalarının seriya və nömrəsini telefon kamerası ilə oxuyan oflayn skaner. Kamera və ya şəkildən oxunan nömrələr siyahıya düşür, təkrarlar tutulur, siyahı bir düymə ilə Excel faylına çıxarılır. Ağ fon, prus mavisi düymələr, yuxarıda kamera pəncərəsi, altda nömrə siyahısı. Excise stamp scanner, OCR, barcode-free serial number reader.">
+<meta name="claude:search" content="Aksiz markalarının seriya və nömrəsini telefon kamerası ilə oxuyan oflayn skaner. Hər markaya içkinin adı və həcmi yazılır, markadakı həcm kateqoriyası yoxlanır, başqa siyahılardakı təkrarlar tutulur. Adlı siyahılar saxlanır və Excel faylına çıxarılır. Ağ fon, prus mavisi düymələr, altda Skan, Siyahı və Siyahılar bölmələri. Excise stamp scanner, OCR inventory list.">
 <meta name="theme-color" content="#0b4f8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -24,8 +24,8 @@
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Literata,Georgia,'Times New Roman',serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
-button,.btn{font:inherit;font-weight:600;font-size:16px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Literata,Georgia,'Times New Roman',serif;overflow-x:clip;padding-bottom:calc(66px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+button,.btn{font:inherit;font-weight:600;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 button:disabled{opacity:.45;cursor:default}
 .pri{background:var(--pri);border-color:var(--pri);color:var(--on)}
 .warn{color:var(--acc)}
@@ -33,75 +33,92 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:1
 :focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 h1,h2,h3{font-weight:600;line-height:1.1;margin:0}
 .small{font-size:14px;color:var(--mut);margin:0}
+.btn input[type=file]{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.err{color:var(--acc);font-size:15px;margin:8px 0 0;min-height:1.3em}
+.err:empty{min-height:0;margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:400;color:var(--acc);border:1px solid currentColor;border-radius:99px;padding:0 7px;margin:2px 4px 0 0;letter-spacing:0;line-height:1.5}
+.tag.mut{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
-.top h1{font-size:26px;flex:1}
+.top{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--line)}
 .top svg{flex:none}
-.chip{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.ttl{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:44px;padding:0;border:0;background:none;text-align:left}
+.ttl b{font-size:20px;line-height:1.1}
+.ttl span{font-size:14px;font-weight:400;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
 .chip.ok{color:var(--pri);border-color:var(--pri)}
 .chip.bad{color:var(--acc);border-color:var(--acc)}
 </style>
 <claude-header class="top">
-  <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b4f8a"/><rect x="9" y="21" width="46" height="22" rx="11" fill="#fff"/><rect x="25" y="27" width="22" height="3" rx="1.5" fill="#0b4f8a"/><rect x="25" y="34" width="16" height="3" rx="1.5" fill="#0b4f8a"/><circle cx="18" cy="32" r="5" fill="#c1121f"/></svg>
-  <h1>Aksiz Skaner</h1>
+  <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b4f8a"/><rect x="9" y="21" width="46" height="22" rx="11" fill="#fff"/><rect x="25" y="27" width="22" height="3" rx="1.5" fill="#0b4f8a"/><rect x="25" y="34" width="16" height="3" rx="1.5" fill="#0b4f8a"/><circle cx="18" cy="32" r="5" fill="#c1121f"/></svg>
+  <button class="ttl" id="ttl" type="button" aria-label="Siyahılara keç"><b>Aksiz Skaner</b><span id="curName">Siyahı 1</span></button>
   <span id="eng" class="chip">Yüklənir…</span>
 </claude-header>
 
 <main>
 <style>
-main{display:block}
-.scan{border-bottom:1px solid var(--line)}
-.cam{position:relative;aspect-ratio:4/3;max-height:58vh;width:100%;background:var(--cam);overflow:hidden}
+.view{max-width:760px;margin:0 auto}
+.prod{width:100%;display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg);text-align:left}
+.prod .pl{font-weight:400;font-size:14px;color:var(--mut)}
+.prod b{flex:1;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prod b.none{color:var(--acc);font-weight:600}
+.prod .pc{font-weight:400;font-size:14px;color:var(--mut);white-space:nowrap}
+.prod .pe{font-size:14px;color:var(--pri);white-space:nowrap}
+.cam{position:relative;width:100%;height:min(44vh,75vw);background:var(--cam);overflow:hidden}
 .cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .cam.live video{display:block}
-.aim{position:absolute;left:7%;right:7%;top:36%;height:28%;border-radius:12px;outline:3px solid #fff;box-shadow:0 0 0 100vmax rgba(5,8,12,.5);display:none}
+.aim{position:absolute;left:8%;right:8%;top:16%;height:68%;border-radius:12px;outline:3px solid #fff;box-shadow:0 0 0 100vmax rgba(5,8,12,.5);display:none}
 .cam.live .aim{display:block}
 .aim.seen{outline-color:#62a6ec}
 .aim.dup{outline-color:#ff5d67}
-.hint{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;color:#fff;font-size:14px;display:none;text-shadow:0 1px 2px #000}
+.hint{position:absolute;left:0;right:0;bottom:4px;margin:0;text-align:center;color:#fff;font-size:14px;display:none;text-shadow:0 1px 2px #000}
 .cam.live .hint{display:block}
-.idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;color:#e8ecf2;text-align:center}
+.idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;color:#e8ecf2;text-align:center}
 .cam.live .idle{display:none}
-.ill{width:min(100%,380px);height:auto}
-.idle p{margin:0;max-width:34ch}
-.prog{width:min(100%,320px);height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+.ill{width:min(100%,340px);height:auto}
+.idle p{margin:0;max-width:34ch;font-size:15px}
+.prog{width:min(100%,300px);height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:#62a6ec;transition:width .2s}
 .zoom{position:absolute;left:12%;right:72px;top:14px;display:none;accent-color:#62a6ec;min-height:0;padding:0;border:0;background:none}
 .cam.live .zoom.on{display:block}
 .torch{position:absolute;top:8px;right:8px;width:48px;height:48px;padding:0;border-radius:50%;border:0;background:rgba(5,8,12,.55);color:#fff;display:none}
 .cam.live .torch.on{display:inline-flex}
 .torch[aria-pressed=true]{background:#f5c542;color:#10131a}
-.read{padding:12px 16px 4px}
-.code{font-weight:600;font-size:34px;line-height:1.15;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.02em;color:var(--mut);overflow-wrap:anywhere}
+.read{padding:10px 14px 2px}
+.code{font-weight:600;font-size:32px;line-height:1.15;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.02em;color:var(--mut);overflow-wrap:anywhere}
 .code.on{color:var(--pri)}
 .code.dup{color:var(--acc)}
-.status{margin:2px 0 0;font-size:15px;color:var(--mut);min-height:1.5em}
+.status{margin:2px 0 0;font-size:15px;color:var(--mut);min-height:1.4em}
 .status.bad{color:var(--acc)}
-.cand{margin:10px 0 4px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.cand img{display:block;max-width:100%;max-height:72px;border-radius:6px;background:#fff}
-.cand .note{margin:8px 0 0;font-size:15px;color:var(--acc)}
+.cand{margin:8px 0 6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.cand img{display:block;max-width:100%;height:48px;width:auto;object-fit:contain;border-radius:6px;background:#fff}
+.cand .meta{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.cand .meta:empty{display:none}
+.cand .note{margin:6px 0 0;font-size:15px;color:var(--acc)}
 .cand .note:empty{display:none}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.row .pri{flex:1 1 140px}
-.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 16px 4px}
-.tools .wide{grid-column:1/-1}
-.btn input{display:none}
-.opt{display:flex;align-items:center;gap:10px;padding:6px 16px 14px;font-size:15px;color:var(--mut)}
-.opt input{width:22px;height:22px;min-height:0;accent-color:var(--pri);flex:none}
-@media(min-width:900px){main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:16px}.scan{border:1px solid var(--line);border-radius:16px;overflow:hidden;align-self:start}.cam{max-height:none}}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,6.5em);gap:8px;margin-top:10px}
+.pv label,.fl{display:grid;gap:3px;font-size:14px;color:var(--mut)}
+.pv input{font-weight:600;color:var(--ink)}
+.cand .row{margin-top:10px}
+.cand .row .pri{flex:1 1 120px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 14px 4px}
+.tools .wide{grid-column:1/-1;min-height:50px;font-size:17px}
+#btnAuto[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--on)}
+.tip{padding:2px 14px 12px}
 </style>
-<section class="scan" aria-label="Skaner">
+<section class="view" id="v-skan" aria-label="Skan">
+  <button class="prod" id="prodBar" type="button"><span class="pl">İçki</span><b id="prodTxt" class="none">Seçilməyib</b><span class="pc" id="prodCnt"></span><span class="pe">Dəyiş</span></button>
   <div class="cam" id="cam">
     <video id="vid" playsinline muted autoplay></video>
     <div class="aim" id="aim"></div>
     <input class="zoom" id="zoom" type="range" aria-label="Yaxınlaşdırma">
     <button class="torch" id="btnTorch" type="button" aria-label="Fənər" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10l-2 6v4l-2 2v8h-2v-8l-2-2V8L7 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
-    <p class="hint">Seriya və nömrəni çərçivənin ortasına salın</p>
+    <p class="hint">Markanın yazılı hissəsini çərçivəyə salın</p>
     <div class="idle" id="idle">
       <svg class="ill" viewBox="0 0 320 124" aria-hidden="true">
         <rect x="4" y="12" width="312" height="100" rx="50" fill="#dfe8cf"/>
@@ -114,9 +131,9 @@ main{display:block}
           <text x="210" y="69" font-size="12" font-weight="600">DAXİLİ İSTEHSAL</text>
           <text x="210" y="92" font-size="17" font-weight="600">AAA20265041</text>
         </g>
-        <rect x="140" y="75" width="140" height="25" rx="6" fill="none" stroke="#ff5d67" stroke-width="3"/>
+        <rect x="132" y="22" width="156" height="80" rx="8" fill="none" stroke="#ff5d67" stroke-width="3"/>
       </svg>
-      <p id="idleTxt">Kameranı markadakı seriya və nömrəyə tutun — proqram oxuyub siyahıya yazacaq.</p>
+      <p id="idleTxt">Kameranı markanın yazılı hissəsinə tutun: nömrəni, həcmi və növü özü oxuyacaq.</p>
       <div class="prog" id="prog"><i id="progBar"></i></div>
       <p class="small" id="progTxt" style="color:#b9c2cf"></p>
     </div>
@@ -125,92 +142,188 @@ main{display:block}
     <div class="code" id="readCode">— — —</div>
     <p class="status" id="status">Kamera bağlıdır</p>
     <div class="cand" id="cand" hidden>
-      <img id="candImg" alt="Oxunan yazının kəsiyi">
+      <img id="candImg" alt="Oxunan nömrənin kəsiyi">
+      <p class="meta" id="candMeta"></p>
       <p class="note" id="candNote"></p>
+      <div class="pv">
+        <label>İçkinin adı<input id="cName" list="names" autocomplete="off" autocapitalize="words" placeholder="Mamedoff"></label>
+        <label>Həcm, l<input id="cVol" inputmode="decimal" autocomplete="off" placeholder="0,75"></label>
+      </div>
+      <p class="err" id="cErr" role="alert"></p>
       <div class="row"><button class="pri" id="candAdd" type="button">Əlavə et</button><button id="candEdit" type="button">Düzəlt</button><button id="candSkip" type="button">Keç</button></div>
     </div>
   </div>
-  <div class="tools">
+  <div class="tools" id="tools">
     <button class="pri wide" id="btnCam" type="button">Kameranı aç</button>
     <label class="btn" id="btnPhoto"><input type="file" id="filePick" accept="image/*">Şəkildən</label>
-    <button id="btnManual" type="button">Əl ilə yaz</button>
+    <button id="btnManual" type="button">Əl ilə</button>
+    <button id="btnAuto" type="button" aria-pressed="false">Avto</button>
   </div>
-  <label class="opt"><input type="checkbox" id="auto"> <span>Avtomatik əlavə et (təsdiqsiz, yalnız tam aydın oxunanda)</span></label>
+  <p class="small tip" id="autoTip">«Avto» yanılı olanda tam aydın oxunan, xəbərdarlıqsız markalar təsdiqsiz əlavə olunur.</p>
 </section>
 
 <style>
-.lst{padding:14px 0 8px}
-.lh{display:flex;align-items:center;gap:10px;padding:0 16px}
-.lh h2{font-size:22px;flex:1}
-.lh h2 span{color:var(--pri)}
-.link{background:none;border:0;color:var(--acc);padding:0 6px}
-.name{margin:10px 16px 6px;width:calc(100% - 32px)}
+.lh{display:flex;align-items:center;gap:10px;padding:14px 14px 0}
+.lh h2{font-size:24px;flex:1;overflow-wrap:anywhere}
+.link{background:none;border:0;color:var(--pri);padding:0 6px;font-size:15px}
+.lsub{padding:4px 14px 0}
+.stats{list-style:none;margin:10px 0 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:6px}
+.stats li{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 10px;font-size:14px}
+.stats li b{font-weight:600}
+.stats li span{color:var(--pri);font-weight:600;margin-left:6px}
+.stats li.w{border-color:var(--acc);color:var(--acc)}
+.stats li.w span{color:var(--acc)}
+.q{margin:12px 14px 4px;width:calc(100% - 28px)}
 .items{list-style:none;margin:0;padding:0}
-.items li{display:grid;grid-template-columns:3.2ch minmax(0,1fr) auto 44px 44px;align-items:center;gap:6px;padding:4px 8px 4px 16px;border-bottom:1px solid var(--line)}
+.items li{display:grid;grid-template-columns:3.4ch minmax(0,1fr) 44px 44px;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--line)}
 .items li.new{animation:hl 1.2s ease-out}
 @keyframes hl{from{background:color-mix(in srgb,var(--pri) 18%,transparent)}to{background:transparent}}
-.no{color:var(--mut);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
-.c{font-weight:600;font-size:19px;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.02em}
+.no{color:var(--mut);font-size:14px;text-align:right;font-variant-numeric:tabular-nums;align-self:start;padding-top:3px}
+.c{font-weight:600;font-size:19px;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.02em;line-height:1.25}
 .c b{color:var(--pri);font-weight:600;margin-right:6px}
-.tag{font-size:12px;font-weight:400;color:var(--acc);margin-left:6px;letter-spacing:0}
-.items time{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.c small{display:block;font-size:14px;font-weight:400;color:var(--mut);letter-spacing:0}
 .ib{width:44px;padding:0;border:0;background:none;color:var(--mut)}
-.empty{padding:18px 16px;color:var(--mut);margin:0}
-@media(min-width:900px){.lst{border:1px solid var(--line);border-radius:16px;padding-top:16px}}
+.empty{padding:18px 14px;color:var(--mut);margin:0}
+.more{padding:10px 14px;color:var(--mut);font-size:14px;margin:0}
+.dock{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));padding:10px 14px;background:var(--bg);border-top:1px solid var(--line);margin-top:8px}
+.dock .pri{width:100%;min-height:50px;font-size:17px}
 </style>
-<section class="lst" aria-label="Siyahı">
-  <div class="lh"><h2>Siyahı <span id="cnt">0</span></h2><button class="link" id="btnNew" type="button">Yeni siyahı</button></div>
-  <input class="name" id="listName" maxlength="80" placeholder="Siyahının adı (obyekt, akt №…)" autocomplete="off">
+<section class="view" id="v-list" aria-label="Siyahı" hidden>
+  <div class="lh"><h2 id="lName">Siyahı</h2><button class="link" id="btnRename" type="button">Adını dəyiş</button></div>
+  <p class="small lsub" id="lSub"></p>
+  <ul class="stats" id="stats"></ul>
+  <input class="q" id="q" type="search" placeholder="Nömrə və ya içki axtar" autocomplete="off" aria-label="Axtarış">
   <ol class="items" id="list"></ol>
-  <p class="empty" id="empty">Siyahı boşdur. Kameranı açın, şəkil seçin və ya nömrəni əl ilə yazın.</p>
+  <p class="more" id="more" hidden></p>
+  <p class="empty" id="empty">Bu siyahıda hələ marka yoxdur. «Skan» bölməsində kameranı açın.</p>
+  <div class="dock"><button class="pri" id="btnExport" type="button">Excel-ə çıxar</button></div>
+</section>
+
+<style>
+.newl{margin:12px 14px 4px;width:calc(100% - 28px);min-height:50px;font-size:17px}
+.lists{list-style:none;margin:6px 0 0;padding:0}
+.lists li{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;border-bottom:1px solid var(--line)}
+.lo{display:grid;gap:2px;justify-items:start;justify-content:start;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:10px 14px;min-height:60px}
+.lo b{font-size:18px;overflow-wrap:anywhere}
+.lo span{font-size:14px;font-weight:400;color:var(--mut)}
+.lists li.on .lo b{color:var(--pri)}
+.lo em{font-style:normal;font-size:12px;color:var(--pri);border:1px solid var(--pri);border-radius:99px;padding:0 8px}
+.box{margin:18px 14px;padding:14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:10px}
+.box h3{font-size:17px}
+.box > button{width:100%}
+</style>
+<section class="view" id="v-lists" aria-label="Siyahılar" hidden>
+  <div class="lh"><h2>Siyahılar</h2></div>
+  <button class="pri newl" id="btnNew" type="button">Yeni siyahı</button>
+  <ul class="lists" id="lists"></ul>
+  <div class="box">
+    <h3>Bütün siyahılar</h3>
+    <button id="btnAllX" type="button">Hamısını bir Excel faylına çıxar</button>
+    <h3>Ehtiyat nüsxə</h3>
+    <p class="small">Bütün siyahıları bir fayla yazın. Telefonu dəyişəndə və ya məlumat silinəndə həmin fayldan bərpa edə bilərsiniz.</p>
+    <div class="row"><button id="btnBackup" type="button">Fayla yaz</button><label class="btn"><input type="file" id="restorePick" accept=".json,application/json">Fayldan bərpa et</label></div>
+  </div>
 </section>
 </main>
 
 <style>
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
-.bar .pri{flex:1;min-height:52px;font-size:18px}
-dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 40px);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex-direction:column;gap:2px;min-height:60px;border:0;border-radius:0;background:none;color:var(--mut);font-size:13px;font-weight:600;position:relative}
+.tabs button[aria-selected=true]{color:var(--pri)}
+.tabs .badge{position:absolute;top:6px;left:calc(50% + 8px);min-width:20px;padding:0 5px;border-radius:99px;background:var(--pri);color:var(--on);font-size:11px;line-height:18px}
+.tabs .badge:empty{display:none}
+</style>
+<nav class="tabs" aria-label="Bölmələr">
+  <button type="button" data-v="skan" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Skan</button>
+  <button type="button" data-v="list" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Siyahı<span class="badge" id="tabCnt"></span></button>
+  <button type="button" data-v="lists" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6l2 2h8v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7zM4 7V5a1 1 0 0 1 1-1h5l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Siyahılar</button>
+</nav>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.4)}
 dialog::backdrop{background:rgba(6,10,16,.6)}
 dialog form{margin:0}
 .dh{padding:18px 18px 4px}
 .dh h3{font-size:21px}
-.db{padding:10px 18px;overflow:auto;max-height:62dvh}
+.dh h3:focus{outline:none}
+.db{padding:10px 18px;overflow:auto;max-height:64dvh;display:grid;gap:10px}
 .df{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:10px 18px 18px}
 .df .sp{flex:1}
 .f2{display:grid;grid-template-columns:minmax(0,5em) minmax(0,1fr);gap:10px}
-.f2 label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
-.f2 input{font-weight:600;font-size:20px;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-transform:uppercase;color:var(--ink)}
-.err{color:var(--acc);font-size:15px;margin:10px 0 0;min-height:1.4em}
+.f2 label{display:grid;gap:3px;font-size:14px;color:var(--mut)}
+.f2 input,.up{font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums;text-transform:uppercase;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:38px;padding:0 12px;font-size:15px;font-weight:400;border-radius:99px}
+.chips button.on{background:var(--pri);border-color:var(--pri);color:var(--on)}
 .plist{list-style:none;margin:0;padding:0}
 .plist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.plist li>input{width:24px;height:24px;min-height:0;accent-color:var(--pri);grid-row:span 2}
+.plist li>input{width:24px;height:24px;min-height:0;accent-color:var(--pri);grid-row:span 3}
 .plist img{height:42px;width:auto;max-width:100%;object-fit:contain;border-radius:5px;background:#fff;justify-self:start}
-.dh h3:focus{outline:none}
-.pf{display:grid;grid-template-columns:minmax(0,4.6em) minmax(0,1fr) auto;gap:8px;align-items:center}
-.pf input{min-height:40px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;font-variant-numeric:tabular-nums}
-.pf .tag{margin:0}
+.pf{display:grid;grid-template-columns:minmax(0,4.6em) minmax(0,1fr);gap:8px}
+.pf input{min-height:40px}
 .plist li.bad .pf input{border-color:var(--acc)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.acts{display:grid;gap:8px}
+.acts button{width:100%;justify-content:flex-start}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .toast button{min-height:36px;padding:0 6px;border:0;background:none;color:inherit;text-decoration:underline}
 </style>
-<footer class="bar"><button class="pri" id="btnExport" type="button">Excel-ə çıxar</button></footer>
 
 <dialog id="dlgEdit"><form id="fEdit">
-  <div class="dh"><h3 id="eTitle">Nömrəni əl ilə yaz</h3></div>
+  <div class="dh"><h3 id="eTitle" tabindex="-1">Markanı əl ilə yaz</h3></div>
   <div class="db">
     <div class="f2">
       <label>Seriya<input id="eSer" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AAA"></label>
       <label>Nömrə<input id="eNum" maxlength="10" inputmode="numeric" autocomplete="off" placeholder="20265041"></label>
     </div>
+    <div class="pv" style="margin:0">
+      <label>İçkinin adı<input id="eName" list="names" autocomplete="off" autocapitalize="words" placeholder="Mamedoff"></label>
+      <label>Həcm, l<input id="eVol" inputmode="decimal" autocomplete="off" placeholder="0,75"></label>
+    </div>
+    <p class="small" id="eMeta"></p>
     <p class="err" id="eErr" role="alert"></p>
   </div>
-  <div class="df"><button type="button" class="warn" id="eDel" hidden>Sil</button><span class="sp"></span><button type="button" id="eCancel">Ləğv et</button><button type="submit" class="pri" id="eOk">Yadda saxla</button></div>
+  <div class="df"><button type="button" class="warn" id="eDel" hidden>Sil</button><span class="sp"></span><button type="button" id="eCancel">Ləğv et</button><button type="submit" class="pri">Yadda saxla</button></div>
+</form></dialog>
+
+<dialog id="dlgProd"><form id="fProd">
+  <div class="dh"><h3 tabindex="-1" id="pdTitle">İçki</h3><p class="small">Seçdiyiniz içki növbəti markalara avtomatik yazılacaq.</p></div>
+  <div class="db">
+    <div class="chips" id="pdRecent"></div>
+    <label class="fl">İçkinin adı<input id="pdName" list="names" autocomplete="off" autocapitalize="words" placeholder="Mamedoff"></label>
+    <label class="fl">Həcm, litr<input id="pdVol" inputmode="decimal" autocomplete="off" placeholder="0,75"></label>
+    <div class="chips" id="pdVols"></div>
+    <p class="err" id="pdErr" role="alert"></p>
+  </div>
+  <div class="df"><button type="button" id="pdCancel">Ləğv et</button><button type="submit" class="pri">Seç</button></div>
 </form></dialog>
 
 <dialog id="dlgPhoto">
-  <div class="dh"><h3 id="pTitle" tabindex="-1">Şəkil oxunur…</h3><p class="small" id="pSub"></p></div>
-  <div class="db"><ul class="plist" id="pList"></ul></div>
-  <div class="df"><button type="button" id="pClose">Bağla</button><button type="button" class="pri" id="pAdd" disabled>Seçilənləri əlavə et</button></div>
+  <div class="dh"><h3 id="phTitle" tabindex="-1">Şəkil oxunur…</h3><p class="small" id="phSub"></p></div>
+  <div class="db">
+    <div class="pv" id="phProd" style="margin:0" hidden>
+      <label>İçkinin adı (hamısına)<input id="phName" list="names" autocomplete="off" autocapitalize="words" placeholder="Mamedoff"></label>
+      <label>Həcm, l<input id="phVol" inputmode="decimal" autocomplete="off" placeholder="0,75"></label>
+    </div>
+    <ul class="plist" id="phList"></ul>
+  </div>
+  <div class="df"><button type="button" id="phClose">Bağla</button><button type="button" class="pri" id="phAdd" disabled>Seçilənləri əlavə et</button></div>
+</dialog>
+
+<dialog id="dlgName"><form id="fName">
+  <div class="dh"><h3 id="nTitle" tabindex="-1">Yeni siyahı</h3></div>
+  <div class="db"><label class="fl">Siyahının adı<input id="nName" maxlength="80" autocomplete="off" placeholder="Obyekt, ünvan, tarix…"></label><p class="err" id="nErr" role="alert"></p></div>
+  <div class="df"><button type="button" id="nCancel">Ləğv et</button><button type="submit" class="pri" id="nOk">Yarat</button></div>
+</form></dialog>
+
+<dialog id="dlgAct">
+  <div class="dh"><h3 id="acTitle" tabindex="-1"></h3><p class="small" id="acSub"></p></div>
+  <div class="db acts">
+    <button type="button" data-a="open">Aç</button>
+    <button type="button" data-a="xlsx">Excel-ə çıxar</button>
+    <button type="button" data-a="ren">Adını dəyiş</button>
+    <button type="button" data-a="del" class="warn">Siyahını sil</button>
+  </div>
+  <div class="df"><button type="button" data-a="close">Bağla</button></div>
 </dialog>
 
 <dialog id="dlgAsk">
@@ -219,6 +332,7 @@ dialog form{margin:0}
   <div class="df"><button type="button" id="aNo">Ləğv et</button><button type="button" class="pri" id="aYes">Bəli</button></div>
 </dialog>
 
+<datalist id="names"></datalist>
 <div class="toast" id="toast" hidden><span id="toastTxt"></span><button type="button" id="toastAct" hidden></button></div>
 
 <script src="vendor/ort.wasm.min.js"></script>
@@ -230,14 +344,28 @@ const $ = s => document.querySelector(s);
 const hasClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 let IN_ART = hasClaude();
 const XMIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-const KEY = 'aksiz-skaner.v1';
+const KEY1 = 'aksiz-skaner.v1', KEY2 = 'aksiz-skaner.v2';
 const pad = n => String(n).padStart(2, '0');
 const dmy = t => { const d = new Date(t); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); };
 const hm = t => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 const hms = t => { const d = new Date(t); return hm(t) + ':' + pad(d.getSeconds()); };
+const stamp = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '_' + pad(d.getHours()) + '-' + pad(d.getMinutes()); };
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+/* ---------- Həcm ---------- */
+const num = x => (typeof x === 'number' && isFinite(x) && x > 0) ? x : null;
+const fmtVol = v => num(v) === null ? '' : String(Math.round(v * 1000) / 1000).replace('.', ',');
+function parseVol(s) {
+  const t = String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, '').replace(',', '.');
+  const m = t.match(/^(\d+(?:\.\d+)?|\.\d+)(ml|l|lt|litr)?$/);
+  if (!m) return NaN;
+  let v = parseFloat(m[1]);
+  if (m[2] === 'ml' || (!m[2] && v >= 20)) v = v / 1000;
+  return v > 0 && v <= 30 ? Math.round(v * 1000) / 1000 : NaN;
+}
+const VOLS = [0.05, 0.1, 0.2, 0.25, 0.33, 0.375, 0.5, 0.7, 0.75, 1, 1.5, 3];
 
 /* ---------- Seriya / nömrə qaydaları ---------- */
 const L2D = { O: '0', Q: '0', D: '0', U: '0', I: '1', L: '1', J: '1', T: '7', Z: '2', S: '5', B: '8', G: '6', A: '4' };
@@ -267,13 +395,47 @@ function checkEntry(s, n) {
   if (!/^\d{6,10}$/.test(n)) return 'Nömrə 6–10 rəqəmdən ibarət olmalıdır.';
   return '';
 }
+function checkProd(p, v) {
+  if (!String(p || '').trim()) return 'İçkinin adını yazın.';
+  if (isNaN(v)) return 'Həcmi litrlə yazın, məsələn 0,75.';
+  return '';
+}
+
+/* ---------- Markadakı digər yazılar: həcm kateqoriyası və növ ---------- */
+function parseCat(raw) {
+  const t = String(raw || '').toUpperCase().replace(/\s+/g, '');
+  const m = t.match(/(\d+(?:[.,]\d+)?)L[I1]T/);
+  if (!m) return null;
+  let s = m[1].replace('.', ',');
+  if (s.indexOf(',') < 0) {
+    if (s.length > 1 && s[0] === '0') s = '0,' + s.slice(1);
+    else if (s.length >= 4) s = s[0] + ',' + s.slice(1);
+  }
+  const v = parseFloat(s.replace(',', '.'));
+  if (!(v > 0 && v <= 30)) return null;
+  const tail = t.slice(m.index + m[0].length);
+  return { c: Math.round(v * 1000) / 1000, co: /D[AE]N/.test(tail) && !/D[AE]K/.test(tail) };
+}
+function parseTyp(raw) {
+  const t = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (/DXAL/.test(t)) return 'İdxal';
+  if (/DAX[I1L]L/.test(t) || /STEHSAL/.test(t)) return 'Daxili istehsal';
+  return '';
+}
+const catTxt = (c, co) => num(c) === null ? '' : fmtVol(c) + (co ? ' l-dən çox' : ' l-ədək');
+function volWarn(c, co, v) {
+  if (num(c) === null || num(v) === null) return '';
+  const bad = co ? v <= c + 1e-6 : v > c + 1e-6;
+  return bad ? 'Həcm uyğun deyil: marka ' + catTxt(c, co) + ', şüşə ' + fmtVol(v) + ' l' : '';
+}
+const metaTxt = (c, co, ty) => { const a = []; if (num(c) !== null) a.push('Markada: ' + catTxt(c, co)); if (ty) a.push(ty); return a.join(' · '); };
 
 /* ---------- OCR (PaddleOCR modelləri, ONNX Runtime Web) ---------- */
 const ocr = (() => {
-  const ALPHA = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-  const AIDX = [26,93,25,94,632,631,933,29,27,1109,1221,3588,4244,1220,4381,1219,5128,425,3587,2697,5193,3506,3639,3589,4741,1310,4731,5127,1217,1381,4497,5405,5033,5200,1218,4136,4544,3463,4902,5171,3332,4389,4548,3539,3538,5493,4849,2710,5233,4547,4245,4545,2156,1958,1033,3333,1034,4922,3537,2993,4546,3316];
+  const ALPHA = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz,.';
+  const AIDX = [26,93,25,94,632,631,933,29,27,1109,1221,3588,4244,1220,4381,1219,5128,425,3587,2697,5193,3506,3639,3589,4741,1310,4731,5127,1217,1381,4497,5405,5033,5200,1218,4136,4544,3463,4902,5171,3332,4389,4548,3539,3538,5493,4849,2710,5233,4547,4245,4545,2156,1958,1033,3333,1034,4922,3537,2993,4546,3316,34,466];
   const FILES = [['wasm', 'vendor/ort-wasm-simd-threaded.wasm', 14848852], ['det', 'models/det.onnx', 2432880], ['cls', 'models/cls.onnx', 585532], ['rec', 'models/rec.onnx', 10690752]];
-  let S = null, loading = null;
+  let S = null, loading = null, lastY = null;
 
   async function bytes(url, size, tick) {
     const res = await fetch(url);
@@ -523,25 +685,44 @@ const ocr = (() => {
     return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
   };
 
-  /* Kamera kadrı: çərçivənin içindəki ən mərkəzi uyğun sətir */
+  /* Kamera kadrı: nömrə sətrini tap; qalan sətirləri (həcm, növ) sonra oxumaq üçün kəs */
   async function readROI(roi) {
     const bs = await detect(roi, { maxSide: 640 });
-    if (!bs.length) return null;
+    if (!bs.length) { lastY = null; return null; }
     const W = roi.width, H = roi.height;
-    const cand = bs.map(b => {
-      const g = geo(b.pts);
-      return { b, edge: g.x0 <= 1 || g.x1 >= W - 2, d: Math.hypot(((g.x0 + g.x1) / 2 - W / 2) / W, ((g.y0 + g.y1) / 2 - H / 2) / H) };
-    }).filter(o => !o.edge).sort((a, b) => a.d - b.d).slice(0, 3);
-    if (!cand.length) return { edge: true };
+    const all = bs.map(b => {
+      const g = geo(b.pts), h = Math.max(1, g.y1 - g.y0);
+      return { b, g, h, asp: (g.x1 - g.x0) / h, cy: (g.y0 + g.y1) / 2 / H, edge: g.x0 <= 1 || g.x1 >= W - 2 };
+    });
+    const cand = all.filter(o => !o.edge && o.asp >= 3 && o.asp <= 30)
+      .sort((a, b) => lastY === null ? b.h - a.h : Math.abs(a.cy - lastY) - Math.abs(b.cy - lastY))
+      .slice(0, 4);
+    if (!cand.length) { lastY = null; return all.some(o => o.edge) ? { edge: true } : null; }
     const crops = await upright(cand.map(o => crop(roi, o.b.pts)));
-    for (const c of crops) {
-      const r = await rec(c), p = parseCode(r.txt);
-      if (p) return { ...p, key: p.s + '|' + p.n, conf: r.conf, raw: r.txt, crop: c };
+    for (let i = 0; i < crops.length; i++) {
+      const r = await rec(crops[i]), p = parseCode(r.txt);
+      if (p) {
+        lastY = cand[i].cy;
+        const extra = all.filter(o => o !== cand[i]).slice(0, 6).map(o => crop(roi, o.b.pts));
+        return { ...p, key: p.s + '|' + p.n, conf: r.conf, raw: r.txt, crop: crops[i], extra };
+      }
     }
+    lastY = null;
     return null;
   }
+  async function readMeta(crops) {
+    const out = { c: null, co: false, ty: '' };
+    if (!crops || !crops.length) return out;
+    for (const c of await upright(crops.slice(0, 6))) {
+      const t = (await rec(c)).txt;
+      const k = out.c === null ? parseCat(t) : null;
+      if (k) { out.c = k.c; out.co = k.co; continue; }
+      if (!out.ty) out.ty = parseTyp(t);
+    }
+    return out;
+  }
 
-  /* Şəkil: bütün sətirləri oxu, uyğun olanları qaytar */
+  /* Şəkil: bütün sətirləri oxu, nömrələri tap, yanındakı həcm və növ yazılarını götür */
   async function readPhoto(img, onStep) {
     const bs = await detect(img, { maxSide: 1280, minSide: 736 });
     const list = bs.map(b => {
@@ -549,73 +730,127 @@ const ocr = (() => {
       return { b, w, h, g: geo(P) };
     }).filter(o => Math.max(o.w, o.h) / Math.max(1, Math.min(o.w, o.h)) >= 2.2 && Math.min(o.w, o.h) >= 6);
     const crops = await upright(list.map(o => crop(img, o.b.pts)));
-    const found = new Map();
+    const lines = [];
     for (let i = 0; i < crops.length; i++) {
       if (onStep) onStep(i + 1, crops.length);
       if (i % 3 === 0) await sleep(0);
-      const r = await rec(crops[i]), p = parseCode(r.txt);
-      if (!p) continue;
-      const key = p.s + '|' + p.n, old = found.get(key);
-      if (!old || r.conf > old.conf) found.set(key, { ...p, key, conf: r.conf, raw: r.txt, crop: crops[i], y: list[i].g.y0, x: list[i].g.x0 });
+      const r = await rec(crops[i]);
+      const g = list[i].g;
+      lines.push({ ...list[i], crop: crops[i], txt: r.txt, conf: r.conf, code: parseCode(r.txt), cat: parseCat(r.txt), ty: parseTyp(r.txt),
+        cx: (g.x0 + g.x1) / 2, cy: (g.y0 + g.y1) / 2, horiz: g.x1 - g.x0 >= g.y1 - g.y0 });
+    }
+    const found = new Map();
+    for (const L of lines) {
+      if (!L.code) continue;
+      const key = L.code.s + '|' + L.code.n, old = found.get(key);
+      if (old && old.conf >= L.conf) continue;
+      const len = Math.max(L.w, L.h), thick = Math.max(4, Math.min(L.w, L.h));
+      let c = null, co = false, ty = '', bc = Infinity, bt = Infinity;
+      for (const M of lines) {
+        if (M === L) continue;
+        const along = L.horiz ? Math.abs(M.cx - L.cx) : Math.abs(M.cy - L.cy);
+        const across = L.horiz ? Math.abs(M.cy - L.cy) : Math.abs(M.cx - L.cx);
+        if (along > len * 0.8 || across > thick * 6) continue;
+        if (M.cat && across < bc) { bc = across; c = M.cat.c; co = M.cat.co; }
+        if (M.ty && across < bt) { bt = across; ty = M.ty; }
+      }
+      found.set(key, { ...L.code, key, conf: L.conf, raw: L.txt, crop: L.crop, y: L.g.y0, x: L.g.x0, c, co, ty });
     }
     return [...found.values()].sort((a, b) => a.y - b.y || a.x - b.x);
   }
 
-  return { load, readROI, readPhoto, ready: () => !!S, _rec: rec, _detect: detect };
+  return { load, readROI, readMeta, readPhoto, ready: () => !!S };
 })();
 window.AksizOCR = ocr;
-window.AksizParse = parseCode;
+window.AksizParse = { code: parseCode, cat: parseCat, typ: parseTyp, vol: parseVol };
 
-/* ---------- Siyahı ---------- */
-let state = { name: '', items: [] };
-const validItem = it => it && typeof it.s === 'string' && typeof it.n === 'string' && it.id;
-function loadState() {
+/* ---------- Məlumat: adlı siyahılar ---------- */
+let db = null, idx = new Map(), lastAdded = null;
+const SRC = { cam: 'Kamera', foto: 'Şəkil', el: 'Əl ilə' };
+const newList = name => ({ id: uid(), name, created: Date.now(), updated: Date.now(), items: [] });
+function cleanItem(it) {
+  if (!it || typeof it.s !== 'string' || typeof it.n !== 'string' || !it.id) return null;
+  return { id: String(it.id), s: it.s, n: it.n, t: +it.t || Date.now(), src: SRC[it.src] ? it.src : 'el', k: it.s.length === 2 ? 'old' : 'new',
+    p: typeof it.p === 'string' ? it.p : '', v: num(it.v), c: num(it.c), co: !!it.co, ty: typeof it.ty === 'string' ? it.ty : '' };
+}
+function cleanList(L) {
+  if (!L || !L.id || !Array.isArray(L.items)) return null;
+  return { id: String(L.id), name: String(L.name || 'Siyahı'), created: +L.created || Date.now(), updated: +L.updated || Date.now(), items: L.items.map(cleanItem).filter(Boolean) };
+}
+function loadDB() {
+  let j = null;
+  try { j = JSON.parse(localStorage.getItem(KEY2) || 'null'); } catch (e) { j = null; }
+  if (j && Array.isArray(j.lists)) {
+    const lists = j.lists.map(cleanList).filter(Boolean);
+    if (lists.length) {
+      const pr = j.prod || {};
+      db = { v: 2, lists, cur: lists.some(L => L.id === j.cur) ? j.cur : lists[0].id, auto: !!j.auto,
+        prod: { p: typeof pr.p === 'string' ? pr.p : '', v: num(pr.v) },
+        recent: Array.isArray(j.recent) ? j.recent.filter(r => r && typeof r.p === 'string' && r.p).slice(0, 8).map(r => ({ p: r.p, v: num(r.v) })) : [] };
+      return;
+    }
+  }
+  /* 1-ci versiyadan köçürmə: telefondakı köhnə siyahı itmir */
+  const first = newList('Siyahı 1');
   try {
-    const j = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (j && Array.isArray(j.items)) state = { name: String(j.name || ''), items: j.items.filter(validItem) };
-  } catch (e) { /* yaddaş əlçatmazdır */ }
+    const o = JSON.parse(localStorage.getItem(KEY1) || 'null');
+    if (o && Array.isArray(o.items)) { if (o.name) first.name = String(o.name); first.items = o.items.map(cleanItem).filter(Boolean); }
+  } catch (e) { /* köhnə məlumat yoxdur */ }
+  db = { v: 2, lists: [first], cur: first.id, auto: false, prod: { p: '', v: null }, recent: [] };
 }
-function saveState() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { toast('Diqqət: siyahı telefonun yaddaşına yazılmadı'); }
+function reindex() {
+  idx = new Map();
+  for (const L of db.lists) L.items.forEach((it, i) => {
+    const k = it.s + '|' + it.n;
+    if (!idx.has(k)) idx.set(k, []);
+    idx.get(k).push({ L, no: i + 1, it });
+  });
 }
-function findDup(s, n, except) {
-  const i = state.items.findIndex(it => it.s === s && it.n === n && it.id !== except);
-  return i < 0 ? null : { it: state.items[i], no: i + 1 };
+function saveDB() {
+  reindex();
+  try { localStorage.setItem(KEY2, JSON.stringify(db)); return true; }
+  catch (e) { toast('Diqqət: məlumat telefonun yaddaşına yazılmadı'); return false; }
 }
-let lastAdded = null;
-function addItem(s, n, src) {
-  const it = { id: uid(), s, n, t: Date.now(), src, k: s.length === 2 ? 'old' : 'new' };
-  state.items.push(it); lastAdded = it.id;
-  saveState(); render();
+const cur = () => db.lists.find(L => L.id === db.cur) || db.lists[0];
+const hereDup = (s, n, except) => (idx.get(s + '|' + n) || []).find(x => x.L.id === db.cur && x.it.id !== except) || null;
+const elsewhere = (s, n, listId) => (idx.get(s + '|' + n) || []).filter(x => x.L.id !== (listId || db.cur));
+const otherTxt = a => a.slice(0, 3).map(x => '«' + x.L.name + '» № ' + x.no).join(', ') + (a.length > 3 ? ' və b.' : '');
+function warnsOf(it, L) {
+  const w = [], vw = volWarn(it.c, it.co, it.v);
+  if (vw) w.push(vw);
+  const o = elsewhere(it.s, it.n, L.id);
+  if (o.length) w.push('Başqa siyahıda da var: ' + otherTxt(o));
+  return w;
+}
+function addItem(o, src) {
+  const L = cur();
+  const it = { id: uid(), s: o.s, n: o.n, t: Date.now(), src, k: o.s.length === 2 ? 'old' : 'new',
+    p: String(o.p || '').trim(), v: num(o.v), c: num(o.c), co: !!o.co, ty: o.ty || '' };
+  L.items.push(it); L.updated = Date.now(); lastAdded = it.id;
+  saveDB(); refresh();
   return it;
 }
-const SRC = { cam: 'Kamera', foto: 'Şəkil', el: 'Əl ilə' };
-const IC_EDIT = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
-const IC_DEL = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-function render() {
-  const n = state.items.length;
-  $('#cnt').textContent = n;
-  $('#btnExport').textContent = n ? 'Excel-ə çıxar (' + n + ')' : 'Excel-ə çıxar';
-  $('#empty').hidden = n > 0;
-  const rows = [];
-  for (let i = n - 1; i >= 0; i--) {
-    const it = state.items[i];
-    rows.push('<li data-id="' + esc(it.id) + '"' + (it.id === lastAdded ? ' class="new"' : '') + '><span class="no">' + (i + 1) +
-      '</span><span class="c"><b>' + esc(it.s) + '</b>' + esc(it.n) + (it.k === 'old' ? '<span class="tag">köhnə</span>' : '') +
-      '</span><time title="' + esc(dmy(it.t)) + '">' + esc(hm(it.t)) + '</time><button class="ib" type="button" data-act="ed" aria-label="Düzəlt">' + IC_EDIT +
-      '</button><button class="ib" type="button" data-act="del" aria-label="Sil">' + IC_DEL + '</button></li>');
-  }
-  $('#list').innerHTML = rows.join('');
-  lastAdded = null;
+function removeItem(id) {
+  const L = cur(), i = L.items.findIndex(x => x.id === id);
+  if (i < 0) return;
+  const [it] = L.items.splice(i, 1);
+  L.updated = Date.now(); saveDB(); refresh();
+  toast('Silindi: ' + it.s + ' ' + it.n, 'Geri qaytar', () => { L.items.splice(Math.min(i, L.items.length), 0, it); saveDB(); refresh(); });
+}
+function setProd(p, v) {
+  p = String(p || '').trim(); v = num(v);
+  db.prod = { p, v };
+  if (p) db.recent = [{ p, v }].concat(db.recent.filter(r => !(r.p === p && r.v === v))).slice(0, 8);
+  saveDB(); renderProd(); renderNames();
 }
 
-/* ---------- Kiçik köməkçilər: bildiriş, səs, sual ---------- */
+/* ---------- Kiçik köməkçilər ---------- */
 let toastTimer = 0;
 function toast(msg, act, fn) {
   const t = $('#toast'), b = $('#toastAct');
   $('#toastTxt').textContent = msg;
   b.hidden = !act; b.textContent = act || ''; b.onclick = () => { t.hidden = true; if (fn) fn(); };
-  t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, act ? 5000 : 3000);
+  t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, act ? 5000 : 3200);
 }
 let actx = null;
 function ensureAudio() {
@@ -630,6 +865,7 @@ function beep(freq, dur) {
   } catch (e) { /* səs yoxdur */ }
 }
 const buzz = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* yoxdur */ } };
+function openDlg(id, focusSel) { const d = $(id); d.showModal(); const f = focusSel && $(focusSel); if (f) setTimeout(() => f.focus(), 60); }
 function ask(title, text, yes) {
   const d = $('#dlgAsk');
   $('#aTitle').textContent = title; $('#aText').textContent = text; $('#aYes').textContent = yes || 'Bəli';
@@ -640,80 +876,252 @@ function ask(title, text, yes) {
     d.showModal(); $('#aTitle').focus();
   });
 }
+const volInput = el => el.addEventListener('input', () => { el.value = el.value.replace(/[^0-9.,mlitrMLITR ]/g, ''); });
+
+/* ---------- Bölmələr ---------- */
+let view = 'skan';
+function show(v, fromHash) {
+  if (!['skan', 'list', 'lists'].includes(v)) v = 'skan';
+  if (v === view && !fromHash) { if (v === 'list') renderList(); return; }
+  view = v;
+  for (const id of ['skan', 'list', 'lists']) $('#v-' + id).hidden = id !== v;
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+  if (v !== 'skan' && cam.on) { cam.resume = true; camStop(); }
+  else if (v === 'skan' && cam.resume) { cam.resume = false; camStart(); }
+  if (v === 'list') renderList();
+  if (v === 'lists') renderLists();
+  window.scrollTo(0, 0);
+  const h = '#' + v;
+  if (location.hash !== h) { try { history.replaceState(null, '', h); } catch (e) { /* çərçivədə ola bilməz */ } }
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) show(b.dataset.v); });
+window.addEventListener('hashchange', () => show(location.hash.slice(1), true));
+$('#ttl').onclick = () => show('lists');
+
+/* ---------- Görüntüləmə ---------- */
+function renderNames() {
+  const seen = new Set(), names = [];
+  for (const r of db.recent) if (r.p && !seen.has(r.p)) { seen.add(r.p); names.push(r.p); }
+  for (const L of db.lists) for (const it of L.items) if (it.p && !seen.has(it.p) && names.length < 60) { seen.add(it.p); names.push(it.p); }
+  $('#names').innerHTML = names.map(n => '<option value="' + esc(n) + '"></option>').join('');
+}
+function renderProd() {
+  const P = db.prod, el = $('#prodTxt');
+  el.textContent = P.p ? P.p + (P.v ? ' · ' + fmtVol(P.v) + ' l' : '') : 'Seçilməyib — toxunub seçin';
+  el.classList.toggle('none', !P.p);
+  const n = P.p ? cur().items.filter(it => it.p === P.p && it.v === P.v).length : 0;
+  $('#prodCnt').textContent = P.p ? n + ' ədəd' : '';
+}
+function refresh() {
+  const L = cur();
+  $('#curName').textContent = L.name + ' · ' + L.items.length + ' marka';
+  $('#tabCnt').textContent = L.items.length ? String(L.items.length) : '';
+  renderProd();
+  if (view === 'list') renderList();
+  if (view === 'lists') renderLists();
+}
+const IC_EDIT = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const IC_DEL = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const IC_MORE = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>';
+const SHOW_MAX = 400;
+function renderList() {
+  const L = cur(), n = L.items.length;
+  $('#lName').textContent = L.name;
+  $('#lSub').textContent = n + ' marka · yaradılıb ' + dmy(L.created);
+  $('#btnExport').textContent = n ? 'Excel-ə çıxar (' + n + ')' : 'Excel-ə çıxar';
+  const groups = new Map(); let warn = 0;
+  for (const it of L.items) {
+    const k = it.p + '|' + (it.v === null ? '' : it.v);
+    groups.set(k, (groups.get(k) || 0) + 1);
+    if (warnsOf(it, L).length) warn++;
+  }
+  const st = [...groups.entries()].sort((a, b) => b[1] - a[1]).map(([k, c]) => {
+    const [p, v] = k.split('|');
+    return '<li><b>' + esc(p || 'Adsız') + '</b>' + (v ? ' ' + esc(fmtVol(+v)) + ' l' : '') + '<span>' + c + '</span></li>';
+  });
+  if (warn) st.push('<li class="w">Xəbərdarlıq<span>' + warn + '</span></li>');
+  $('#stats').innerHTML = st.join('');
+  const q = $('#q').value.trim().toUpperCase().replace(/\s+/g, '');
+  const rows = [];
+  let shown = 0, matched = 0;
+  for (let i = n - 1; i >= 0; i--) {
+    const it = L.items[i];
+    if (q && !(it.s + it.n).includes(q) && !it.n.includes(q) && !it.p.toUpperCase().replace(/\s+/g, '').includes(q)) continue;
+    matched++;
+    if (shown >= SHOW_MAX) continue;
+    shown++;
+    const w = warnsOf(it, L), tags = [];
+    if (it.k === 'old') tags.push('<span class="tag mut">köhnə</span>');
+    if (volWarn(it.c, it.co, it.v)) tags.push('<span class="tag">həcm uyğun deyil</span>');
+    if (w.some(x => x.indexOf('Başqa') === 0)) tags.push('<span class="tag">başqa siyahıda var</span>');
+    const sub = [it.p ? it.p + (it.v ? ' · ' + fmtVol(it.v) + ' l' : '') : (it.v ? fmtVol(it.v) + ' l' : ''), hm(it.t)].filter(Boolean).join(' · ');
+    rows.push('<li data-id="' + esc(it.id) + '"' + (it.id === lastAdded ? ' class="new"' : '') + '><span class="no">' + (i + 1) +
+      '</span><span class="c"><b>' + esc(it.s) + '</b>' + esc(it.n) + '<small>' + esc(sub) + '</small>' + tags.join('') +
+      '</span><button class="ib" type="button" data-act="ed" aria-label="Düzəlt">' + IC_EDIT + '</button><button class="ib" type="button" data-act="del" aria-label="Sil">' + IC_DEL + '</button></li>');
+  }
+  $('#list').innerHTML = rows.join('');
+  $('#more').hidden = matched <= shown;
+  $('#more').textContent = 'Son ' + shown + ' marka göstərilir (cəmi ' + matched + '). Axtarışdan istifadə edin.';
+  $('#empty').hidden = n > 0;
+  if (n && !matched) { $('#more').hidden = false; $('#more').textContent = 'Axtarışa uyğun marka tapılmadı.'; }
+  lastAdded = null;
+}
+$('#q').addEventListener('input', renderList);
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const id = b.closest('li').dataset.id, it = cur().items.find(x => x.id === id); if (!it) return;
+  if (b.dataset.act === 'del') removeItem(id); else openEdit('edit', it);
+});
+function renderLists() {
+  $('#lists').innerHTML = db.lists.slice().sort((a, b) => b.updated - a.updated).map(L =>
+    '<li data-id="' + esc(L.id) + '"' + (L.id === db.cur ? ' class="on"' : '') + '><button class="lo" type="button" data-act="open"><b>' + esc(L.name) +
+    '</b><span>' + L.items.length + ' marka · ' + esc(dmy(L.updated)) + '</span>' + (L.id === db.cur ? '<em>açıqdır</em>' : '') +
+    '</button><button class="ib" type="button" data-act="more" aria-label="Əməliyyatlar">' + IC_MORE + '</button></li>').join('');
+}
+
+/* ---------- Siyahılar: yeni, aç, ad, sil ---------- */
+let nameCtx = null;
+function openName(mode, L) {
+  nameCtx = { mode, id: L ? L.id : null };
+  $('#nTitle').textContent = mode === 'new' ? 'Yeni siyahı' : 'Siyahının adını dəyiş';
+  $('#nOk').textContent = mode === 'new' ? 'Yarat' : 'Yadda saxla';
+  $('#nName').value = L ? L.name : '';
+  $('#nErr').textContent = '';
+  openDlg('#dlgName', '#nName');
+}
+$('#fName').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#nName').value.trim().replace(/\s+/g, ' ');
+  if (!name) { $('#nErr').textContent = 'Siyahıya ad verin.'; return; }
+  if (nameCtx.mode === 'new') {
+    const L = newList(name); db.lists.push(L); db.cur = L.id;
+    saveDB(); $('#dlgName').close(); refresh(); toast('«' + name + '» siyahısı açıldı'); show('skan');
+  } else {
+    const L = db.lists.find(x => x.id === nameCtx.id);
+    if (L) { L.name = name; L.updated = Date.now(); saveDB(); }
+    $('#dlgName').close(); refresh();
+  }
+});
+$('#nCancel').onclick = () => $('#dlgName').close();
+$('#btnNew').onclick = () => openName('new');
+$('#btnRename').onclick = () => openName('ren', cur());
+let actId = null;
+$('#lists').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const L = db.lists.find(x => x.id === b.closest('li').dataset.id); if (!L) return;
+  if (b.dataset.act === 'open') { openList(L); return; }
+  actId = L.id;
+  $('#acTitle').textContent = L.name;
+  $('#acSub').textContent = L.items.length + ' marka · yaradılıb ' + dmy(L.created);
+  openDlg('#dlgAct', '#acTitle');
+});
+function openList(L) { db.cur = L.id; saveDB(); refresh(); toast('«' + L.name + '» açıldı'); show('list'); }
+$('#dlgAct').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const L = db.lists.find(x => x.id === actId), a = b.dataset.a;
+  $('#dlgAct').close();
+  if (!L || a === 'close') return;
+  if (a === 'open') openList(L);
+  else if (a === 'xlsx') exportLists([L]);
+  else if (a === 'ren') openName('ren', L);
+  else if (a === 'del') {
+    const ok = await ask('Siyahı silinsin?', '«' + L.name + '» siyahısında ' + L.items.length + ' marka var. Silinəndən sonra geri qaytarmaq olmur. Lazımdırsa, əvvəlcə Excel-ə çıxarın.', 'Sil');
+    if (!ok) return;
+    db.lists = db.lists.filter(x => x.id !== L.id);
+    if (!db.lists.length) db.lists.push(newList('Siyahı 1'));
+    if (!db.lists.some(x => x.id === db.cur)) db.cur = db.lists[0].id;
+    saveDB(); refresh(); toast('Siyahı silindi');
+  }
+});
+
+/* ---------- İçki seçimi ---------- */
+function openProd() {
+  $('#pdName').value = db.prod.p; $('#pdVol').value = fmtVol(db.prod.v); $('#pdErr').textContent = '';
+  $('#pdRecent').innerHTML = db.recent.map((r, i) => '<button type="button" data-r="' + i + '">' + esc(r.p + (r.v ? ' · ' + fmtVol(r.v) + ' l' : '')) + '</button>').join('');
+  $('#pdRecent').hidden = !db.recent.length;
+  markVols();
+  openDlg('#dlgProd', db.prod.p ? null : '#pdName');
+}
+function markVols() {
+  const v = parseVol($('#pdVol').value);
+  $('#pdVols').innerHTML = VOLS.map(x => '<button type="button" data-v="' + x + '"' + (x === v ? ' class="on"' : '') + '>' + fmtVol(x) + '</button>').join('');
+}
+$('#prodBar').onclick = openProd;
+$('#pdVols').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; $('#pdVol').value = fmtVol(+b.dataset.v); markVols(); });
+$('#pdRecent').addEventListener('click', e => {
+  const b = e.target.closest('button[data-r]'); if (!b) return;
+  const r = db.recent[+b.dataset.r]; if (!r) return;
+  $('#pdName').value = r.p; $('#pdVol').value = fmtVol(r.v); markVols();
+});
+$('#pdVol').addEventListener('input', markVols);
+$('#pdCancel').onclick = () => $('#dlgProd').close();
+$('#fProd').addEventListener('submit', e => {
+  e.preventDefault();
+  const p = $('#pdName').value.trim(), v = parseVol($('#pdVol').value), err = checkProd(p, v);
+  if (err) { $('#pdErr').textContent = err; return; }
+  setProd(p, v); $('#dlgProd').close();
+  if (cam.cand) { $('#cName').value = p; $('#cVol').value = fmtVol(v); candWarn(); }
+});
 
 /* ---------- Əl ilə yazma / düzəltmə ---------- */
 let editCtx = null;
 function openEdit(mode, it, pre) {
-  editCtx = { mode, id: it ? it.id : null };
-  $('#eTitle').textContent = mode === 'edit' ? 'Nömrəni düzəlt' : mode === 'cand' ? 'Oxunanı düzəlt' : 'Nömrəni əl ilə yaz';
-  $('#eSer').value = it ? it.s : pre ? pre.s : '';
-  $('#eNum').value = it ? it.n : pre ? pre.n : '';
+  editCtx = { mode, id: it ? it.id : null, meta: pre ? { c: pre.c, co: pre.co, ty: pre.ty } : it ? { c: it.c, co: it.co, ty: it.ty } : { c: null, co: false, ty: '' } };
+  $('#eTitle').textContent = mode === 'edit' ? 'Markanı düzəlt' : mode === 'cand' ? 'Oxunanı düzəlt' : 'Markanı əl ilə yaz';
+  const src = it || pre || {};
+  $('#eSer').value = src.s || ''; $('#eNum').value = src.n || '';
+  $('#eName').value = it ? it.p : pre && pre.p !== undefined ? pre.p : db.prod.p;
+  $('#eVol').value = it ? fmtVol(it.v) : pre && pre.v !== undefined ? fmtVol(pre.v) : fmtVol(db.prod.v);
+  $('#eMeta').textContent = metaTxt(editCtx.meta.c, editCtx.meta.co, editCtx.meta.ty);
   $('#eErr').textContent = '';
   $('#eDel').hidden = mode !== 'edit';
-  $('#dlgEdit').showModal();
-  setTimeout(() => $(mode === 'add' && !pre ? '#eSer' : '#eNum').focus(), 60);
+  openDlg('#dlgEdit', mode === 'add' ? '#eSer' : null);
 }
 $('#fEdit').addEventListener('submit', e => {
   e.preventDefault();
-  const s = normS($('#eSer').value), n = normN($('#eNum').value), err = checkEntry(s, n);
+  const s = normS($('#eSer').value), n = normN($('#eNum').value), p = $('#eName').value.trim(), v = parseVol($('#eVol').value);
+  const err = checkEntry(s, n) || checkProd(p, v);
   if (err) { $('#eErr').textContent = err; return; }
-  const dup = findDup(s, n, editCtx.id);
-  if (dup) { $('#eErr').textContent = 'Bu marka artıq siyahıdadır (№ ' + dup.no + ').'; return; }
+  const dup = hereDup(s, n, editCtx.id);
+  if (dup) { $('#eErr').textContent = 'Bu marka artıq bu siyahıdadır (№ ' + dup.no + ').'; return; }
   if (editCtx.mode === 'edit') {
-    const it = state.items.find(x => x.id === editCtx.id);
-    if (it) { it.s = s; it.n = n; it.k = s.length === 2 ? 'old' : 'new'; saveState(); render(); }
+    const L = cur(), it = L.items.find(x => x.id === editCtx.id);
+    if (it) { it.s = s; it.n = n; it.k = s.length === 2 ? 'old' : 'new'; it.p = p; it.v = v; L.updated = Date.now(); saveDB(); refresh(); }
   } else {
-    addItem(s, n, editCtx.mode === 'cand' ? 'cam' : 'el'); beep(1150);
+    const m = editCtx.meta;
+    addItem({ s, n, p, v, c: m.c, co: m.co, ty: m.ty }, editCtx.mode === 'cand' ? 'cam' : 'el');
+    if (p !== db.prod.p || v !== db.prod.v) setProd(p, v);
+    beep(1150);
+    const o = elsewhere(s, n);
+    toast(o.length ? 'Əlavə olundu. Diqqət: başqa siyahıda da var — ' + otherTxt(o) : 'Əlavə olundu: ' + s + ' ' + n);
     if (editCtx.mode === 'cand') candDone(s + '|' + n);
   }
   $('#dlgEdit').close();
 });
 $('#eSer').addEventListener('input', e => { e.target.value = normS(e.target.value).slice(0, 3); if (e.target.value.length === 3) $('#eNum').focus(); });
 $('#eNum').addEventListener('input', e => { e.target.value = normN(e.target.value).slice(0, 10); });
+volInput($('#eVol')); volInput($('#pdVol')); volInput($('#cVol')); volInput($('#phVol'));
 $('#eCancel').onclick = () => $('#dlgEdit').close();
 $('#eDel').onclick = () => { $('#dlgEdit').close(); removeItem(editCtx.id); };
 $('#btnManual').onclick = () => openEdit('add');
 
-function removeItem(id) {
-  const i = state.items.findIndex(x => x.id === id);
-  if (i < 0) return;
-  const [it] = state.items.splice(i, 1);
-  saveState(); render();
-  toast('Silindi: ' + it.s + ' ' + it.n, 'Geri qaytar', () => { state.items.splice(Math.min(i, state.items.length), 0, it); saveState(); render(); });
-}
-$('#list').addEventListener('click', e => {
-  const b = e.target.closest('button[data-act]'); if (!b) return;
-  const id = b.closest('li').dataset.id, it = state.items.find(x => x.id === id); if (!it) return;
-  if (b.dataset.act === 'del') removeItem(id); else openEdit('edit', it);
-});
-$('#listName').addEventListener('input', e => { state.name = e.target.value; saveState(); });
-$('#btnNew').onclick = async () => {
-  if (!state.items.length && !state.name) return;
-  const ok = await ask('Yeni siyahı başlasın?', 'Cari siyahıda ' + state.items.length + ' marka var və silinəcək. Excel-ə çıxarmamısınızsa, əvvəlcə çıxarın.', 'Sil və başla');
-  if (!ok) return;
-  state = { name: '', items: [] }; $('#listName').value = ''; saveState(); render(); toast('Yeni siyahı başladı');
-};
-
 /* ---------- Kamera ---------- */
 const vid = $('#vid'), camBox = $('#cam'), aim = $('#aim');
-const cam = { st: null, track: null, on: false, busy: false, paused: false, timer: 0, hist: [], ignore: '', ignoreUntil: 0, cand: null, torch: false, resume: false };
+const cam = { st: null, track: null, on: false, paused: false, timer: 0, hist: [], ignore: '', ignoreUntil: 0, cand: null, torch: false, resume: false, gen: 0 };
 const roiC = document.createElement('canvas');
 function setStatus(t, bad) { const s = $('#status'); s.textContent = t; s.classList.toggle('bad', !!bad); }
-function showCode(r, cls) {
-  const c = $('#readCode');
-  c.textContent = r ? r.s + ' ' + r.n : '— — —';
-  c.className = 'code' + (cls ? ' ' + cls : '');
-}
+function showCode(r, cls) { const c = $('#readCode'); c.textContent = r ? r.s + ' ' + r.n : '— — —'; c.className = 'code' + (cls ? ' ' + cls : ''); }
 async function camStart() {
   if (IN_ART) { toast('Bu baxışda canlı kamera işləmir — «Şəkildən» düyməsi ilə şəkil çəkin'); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { setStatus('Bu brauzer kameranı vermir. «Şəkildən» düyməsindən istifadə edin.', true); return; }
   ensureAudio();
   try {
     const st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    if (view !== 'skan') { st.getTracks().forEach(t => t.stop()); cam.resume = true; return; }
     cam.st = st; cam.track = st.getVideoTracks()[0];
     vid.srcObject = st;
     await vid.play().catch(() => {});
-    cam.on = true; cam.paused = false; cam.hist = [];
+    cam.on = true; cam.paused = false; cam.hist = []; cam.gen++;
     camBox.classList.add('live');
     $('#btnCam').textContent = 'Kameranı bağla';
     let caps = {};
@@ -724,7 +1132,7 @@ async function camStart() {
       z.min = caps.zoom.min; z.max = Math.min(caps.zoom.max, caps.zoom.min * 6); z.step = caps.zoom.step || 0.1;
       const s = cam.track.getSettings ? cam.track.getSettings() : {}; z.value = s.zoom || caps.zoom.min; z.classList.add('on');
     } else z.classList.remove('on');
-    setStatus(ocr.ready() ? 'Nömrə axtarılır…' : 'Tanıma modeli yüklənir…');
+    if (!db.prod.p) setStatus('Kamera açıqdır. İçkini yuxarıdan seçə bilərsiniz.'); else setStatus(ocr.ready() ? 'Marka axtarılır…' : 'Tanıma modeli yüklənir…');
     clearTimeout(cam.timer); cam.timer = setTimeout(loop, 300);
   } catch (e) {
     const m = e && e.name === 'NotAllowedError' ? 'Kameraya icazə verilmədi. Brauzer ayarlarından icazə verin və ya «Şəkildən» düyməsini işlədin.'
@@ -733,14 +1141,14 @@ async function camStart() {
   }
 }
 function camStop() {
-  clearTimeout(cam.timer);
+  clearTimeout(cam.timer); cam.gen++;
   if (cam.st) cam.st.getTracks().forEach(t => t.stop());
   cam.st = null; cam.track = null; cam.on = false; vid.srcObject = null;
   camBox.classList.remove('live'); aim.className = 'aim';
   $('#btnCam').textContent = 'Kameranı aç'; $('#btnTorch').classList.remove('on'); $('#zoom').classList.remove('on');
   hideCand(); showCode(null); setStatus('Kamera bağlıdır');
 }
-$('#btnCam').onclick = () => { if (cam.on) camStop(); else camStart(); };
+$('#btnCam').onclick = () => { if (cam.on) { cam.resume = false; camStop(); } else camStart(); };
 $('#btnTorch').onclick = async () => {
   if (!cam.track) return;
   cam.torch = !cam.torch;
@@ -750,7 +1158,7 @@ $('#btnTorch').onclick = async () => {
 $('#zoom').addEventListener('input', e => { if (cam.track) cam.track.applyConstraints({ advanced: [{ zoom: +e.target.value }] }).catch(() => {}); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && cam.on) { cam.resume = true; camStop(); }
-  else if (!document.hidden && cam.resume) { cam.resume = false; camStart(); }
+  else if (!document.hidden && cam.resume && view === 'skan') { cam.resume = false; camStart(); }
 });
 function grabROI() {
   const vw = vid.videoWidth, vh = vid.videoHeight;
@@ -762,29 +1170,27 @@ function grabROI() {
   if (sw < 16 || sh < 16) return null;
   const k = Math.min(1, 1280 / sw);
   roiC.width = Math.round(sw * k); roiC.height = Math.round(sh * k);
-  const x = roiC.getContext('2d', { willReadFrequently: true });
-  x.drawImage(vid, sx, sy, sw, sh, 0, 0, roiC.width, roiC.height);
+  roiC.getContext('2d', { willReadFrequently: true }).drawImage(vid, sx, sy, sw, sh, 0, 0, roiC.width, roiC.height);
   return roiC;
 }
 async function loop() {
   if (!cam.on || cam.paused) return;
   if (!ocr.ready()) { cam.timer = setTimeout(loop, 400); return; }
+  const gen = cam.gen;
   let r = null;
   try { const roi = grabROI(); if (roi) r = await ocr.readROI(roi); } catch (e) { console.error(e); }
-  if (!cam.on || cam.paused) return;
+  if (!cam.on || cam.paused || gen !== cam.gen) return;
   onRead(r);
-  cam.timer = setTimeout(loop, 80);
+  if (cam.on && !cam.paused) cam.timer = setTimeout(loop, 80);
 }
+function trim() { while (cam.hist.length > 6) cam.hist.shift(); }
 function onRead(r) {
-  if (r && r.edge) { aim.className = 'aim'; setStatus('Nömrəni çərçivənin ortasına gətirin'); r = null; cam.hist.push(null); trim(); return; }
+  if (r && r.edge) { aim.className = 'aim'; setStatus('Yazını çərçivənin ortasına gətirin'); cam.hist.push(null); trim(); return; }
   if (r && r.conf < 0.6) r = null;
   const now = Date.now();
   if (r && r.key === cam.ignore && now < cam.ignoreUntil) { cam.ignoreUntil = now + 1500; r = null; }
   cam.hist.push(r); trim();
-  if (!r) {
-    if (!cam.hist.some(Boolean)) { aim.className = 'aim'; setStatus('Nömrə axtarılır…'); }
-    return;
-  }
+  if (!r) { if (!cam.hist.some(Boolean)) { aim.className = 'aim'; setStatus('Marka axtarılır…'); } return; }
   const same = cam.hist.filter(h => h && h.key === r.key), n = same.length;
   const crisp = n >= 2 && r.k === 'new' && !r.fix && same.every(h => h.conf >= 0.93);
   aim.className = 'aim seen';
@@ -792,44 +1198,78 @@ function onRead(r) {
   cam.hist = [];
   stable(r);
 }
-function trim() { while (cam.hist.length > 6) cam.hist.shift(); }
-function stable(r) {
-  const dup = findDup(r.s, r.n);
+async function stable(r) {
+  const dup = hereDup(r.s, r.n);
   if (dup) {
     showCode(r, 'dup'); aim.className = 'aim dup';
-    setStatus('Bu marka artıq siyahıdadır (№ ' + dup.no + ')', true);
+    setStatus('Bu marka artıq bu siyahıdadır (№ ' + dup.no + ')', true);
     beep(420, 0.16); buzz([40, 60, 40]);
     cam.ignore = r.key; cam.ignoreUntil = Date.now() + 1500;
     return;
   }
-  const sure = $('#auto').checked && r.k === 'new' && !r.fix && r.conf >= 0.85;
+  cam.paused = true;
+  const gen = cam.gen;
+  showCode(r, 'on'); setStatus('Markadakı həcm və növ oxunur…');
+  let meta = { c: null, co: false, ty: '' };
+  try { meta = await ocr.readMeta(r.extra); } catch (e) { console.error(e); }
+  if (!cam.on || gen !== cam.gen) return;
+  Object.assign(r, meta);
+  const P = db.prod, vw = volWarn(r.c, r.co, P.v), other = elsewhere(r.s, r.n);
+  const sure = db.auto && r.k === 'new' && !r.fix && r.conf >= 0.85 && P.p && num(P.v) && !vw && !other.length;
   if (sure) {
-    const it = addItem(r.s, r.n, 'cam');
-    showCode(r, 'on'); beep(1150); buzz(60);
+    const it = addItem({ s: r.s, n: r.n, p: P.p, v: P.v, c: r.c, co: r.co, ty: r.ty }, 'cam');
+    beep(1150); buzz(60);
     setStatus('Əlavə olundu. Növbəti markaya keçin.');
     toast('Əlavə olundu: ' + r.s + ' ' + r.n, 'Geri al', () => removeItem(it.id));
-    cam.ignore = r.key; cam.ignoreUntil = Date.now() + 1500;
+    cam.ignore = r.key; cam.ignoreUntil = Date.now() + 1500; cam.paused = false;
+    clearTimeout(cam.timer); cam.timer = setTimeout(loop, 120);
     return;
   }
-  cam.paused = true; cam.cand = r;
-  showCode(r, 'on'); beep(880, 0.06);
+  cam.cand = r;
+  beep(other.length || vw ? 520 : 880, 0.08);
+  if (other.length || vw) buzz([40, 60, 40]);
   $('#candImg').src = r.crop.toDataURL('image/png');
-  $('#candNote').textContent = r.k === 'old' ? 'Köhnə format (2 hərf) — yazını şəkillə müqayisə edin.' : r.fix ? 'Bəzi simvollar avtomatik düzəldilib — yoxlayın.' : '';
-  $('#cand').hidden = false;
+  $('#candMeta').textContent = metaTxt(r.c, r.co, r.ty) || 'Markadakı həcm yazısı oxunmadı';
+  $('#cName').value = P.p; $('#cVol').value = fmtVol(P.v); $('#cErr').textContent = '';
+  candWarn();
+  $('#cand').hidden = false; $('#tools').hidden = true; $('#autoTip').hidden = true;
   setStatus('Şəkillə müqayisə edin və təsdiqləyin');
+  $('#cand').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
-function hideCand() { $('#cand').hidden = true; cam.cand = null; }
+function candWarn() {
+  const r = cam.cand; if (!r) return;
+  const w = [], v = parseVol($('#cVol').value), vw = volWarn(r.c, r.co, isNaN(v) ? null : v), o = elsewhere(r.s, r.n);
+  if (r.k === 'old') w.push('Köhnə format (2 hərf) — yazını şəkillə müqayisə edin.');
+  else if (r.fix) w.push('Bəzi simvollar avtomatik düzəldilib — yoxlayın.');
+  if (vw) w.push(vw + '.');
+  if (o.length) w.push('Bu nömrə başqa siyahıda da var: ' + otherTxt(o) + '.');
+  $('#candNote').textContent = w.join(' ');
+}
+$('#cVol').addEventListener('input', candWarn);
+function hideCand() { $('#cand').hidden = true; $('#tools').hidden = false; $('#autoTip').hidden = false; cam.cand = null; }
 function candDone(key) {
   hideCand(); cam.ignore = key; cam.ignoreUntil = Date.now() + 1500; cam.paused = false; cam.hist = [];
   if (cam.on) { setStatus('Növbəti markaya keçin'); clearTimeout(cam.timer); cam.timer = setTimeout(loop, 250); }
 }
 $('#candAdd').onclick = () => {
   const r = cam.cand; if (!r) return;
-  if (findDup(r.s, r.n)) { toast('Bu marka artıq siyahıdadır'); candDone(r.key); return; }
-  addItem(r.s, r.n, 'cam'); beep(1150); buzz(60); candDone(r.key);
+  const p = $('#cName').value.trim(), v = parseVol($('#cVol').value), err = checkProd(p, v);
+  if (err) { $('#cErr').textContent = err; return; }
+  if (hereDup(r.s, r.n)) { toast('Bu marka artıq siyahıdadır'); candDone(r.key); return; }
+  if (p !== db.prod.p || v !== db.prod.v) setProd(p, v);
+  addItem({ s: r.s, n: r.n, p, v, c: r.c, co: r.co, ty: r.ty }, 'cam');
+  beep(1150); buzz(60); showCode(r, 'on'); candDone(r.key);
 };
-$('#candSkip').onclick = () => { if (cam.cand) candDone(cam.cand.key); };
-$('#candEdit').onclick = () => { if (cam.cand) openEdit('cand', null, cam.cand); };
+$('#candSkip').onclick = () => { if (cam.cand) { showCode(null); candDone(cam.cand.key); } };
+$('#candEdit').onclick = () => {
+  const r = cam.cand; if (!r) return;
+  openEdit('cand', null, { s: r.s, n: r.n, p: $('#cName').value.trim(), v: parseVol($('#cVol').value), c: r.c, co: r.co, ty: r.ty });
+};
+$('#btnAuto').onclick = () => {
+  db.auto = !db.auto; saveDB();
+  $('#btnAuto').setAttribute('aria-pressed', String(db.auto));
+  toast(db.auto ? 'Avtomatik əlavə yanılıdır' : 'Avtomatik əlavə söndürüldü');
+};
 
 /* ---------- Şəkildən oxuma ---------- */
 let photoRes = [];
@@ -845,91 +1285,135 @@ $('#filePick').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0]; e.target.value = '';
   if (!f) return;
   ensureAudio();
-  const d = $('#dlgPhoto');
-  photoRes = []; $('#pList').innerHTML = ''; $('#pAdd').disabled = true;
-  $('#pTitle').textContent = 'Şəkil oxunur…'; $('#pSub').textContent = '';
-  d.showModal(); $('#pTitle').focus();
+  photoRes = []; $('#phList').innerHTML = ''; $('#phAdd').disabled = true; $('#phProd').hidden = true;
+  $('#phTitle').textContent = 'Şəkil oxunur…'; $('#phSub').textContent = '';
+  openDlg('#dlgPhoto', '#phTitle');
   try {
-    if (!ocr.ready()) { $('#pSub').textContent = 'Tanıma modeli yüklənir…'; await ocr.load(); }
+    if (!ocr.ready()) { $('#phSub').textContent = 'Tanıma modeli yüklənir…'; await ocr.load(); }
     const img = await loadImage(f);
     const k = Math.min(1, 2200 / Math.max(img.naturalWidth, img.naturalHeight));
     const c = document.createElement('canvas');
     c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    $('#pSub').textContent = 'Yazılar axtarılır…';
+    $('#phSub').textContent = 'Yazılar axtarılır…';
     await sleep(30);
-    photoRes = await ocr.readPhoto(c, (i, n) => { $('#pSub').textContent = 'Sətirlər oxunur: ' + i + ' / ' + n; });
+    photoRes = await ocr.readPhoto(c, (i, n) => { $('#phSub').textContent = 'Sətirlər oxunur: ' + i + ' / ' + n; });
+    photoRes.forEach(r => { r.img = r.crop.toDataURL('image/jpeg', 0.85); });
     renderPhoto();
   } catch (err) {
-    $('#pTitle').textContent = 'Oxumaq alınmadı'; $('#pSub').textContent = String(err && err.message || err);
+    $('#phTitle').textContent = 'Oxumaq alınmadı'; $('#phSub').textContent = String(err && err.message || err);
   }
 });
 function renderPhoto() {
   const n = photoRes.length;
-  $('#pTitle').textContent = n ? 'Şəkildə ' + n + ' nömrə tapıldı' : 'Nömrə tapılmadı';
-  $('#pSub').textContent = n ? 'Hər sətri kəsiklə müqayisə edin, lazım olsa düzəldin.' : 'Markaya daha yaxından, işıqlı yerdə və kölgəsiz çəkin.';
-  $('#pList').innerHTML = photoRes.map((r, i) => {
-    const dup = findDup(r.s, r.n), warn = dup ? 'artıq var' : (r.fix || r.k === 'old' || r.conf < 0.85) ? 'yoxlayın' : '';
-    return '<li data-i="' + i + '"><input type="checkbox" aria-label="Seç"' + (dup ? '' : ' checked') + '><img src="' + r.crop.toDataURL('image/jpeg', 0.85) +
-      '" alt=""><div class="pf"><input class="ps" maxlength="3" value="' + esc(r.s) + '" aria-label="Seriya" autocapitalize="characters"><input class="pn" maxlength="10" inputmode="numeric" value="' +
-      esc(r.n) + '" aria-label="Nömrə">' + (warn ? '<span class="tag">' + warn + '</span>' : '<span></span>') + '</div></li>';
-  }).join('');
-  $('#pAdd').disabled = !n;
+  $('#phTitle').textContent = n ? 'Şəkildə ' + n + ' nömrə tapıldı' : 'Nömrə tapılmadı';
+  $('#phSub').textContent = n ? 'Hər sətri kəsiklə müqayisə edin. İçki hamısına yazılacaq.' : 'Markaya daha yaxından, işıqlı yerdə və kölgəsiz çəkin.';
+  $('#phProd').hidden = !n;
+  $('#phName').value = db.prod.p; $('#phVol').value = fmtVol(db.prod.v);
+  $('#phList').innerHTML = photoRes.map((r, i) => '<li data-i="' + i + '"><input type="checkbox" aria-label="Seç"' + (hereDup(r.s, r.n) ? '' : ' checked') +
+    '><img src="' + r.img + '" alt=""><div class="pf"><input class="ps up" maxlength="3" value="' + esc(r.s) + '" aria-label="Seriya" autocapitalize="characters"><input class="pn up" maxlength="10" inputmode="numeric" value="' +
+    esc(r.n) + '" aria-label="Nömrə"></div><div class="tg"></div></li>').join('');
+  photoTags();
+}
+function photoTags() {
+  const v = parseVol($('#phVol').value);
+  [...$('#phList').children].forEach(li => {
+    const r = photoRes[+li.dataset.i], s = normS(li.querySelector('.ps').value), nn = normN(li.querySelector('.pn').value), t = [];
+    const m = metaTxt(r.c, r.co, r.ty);
+    if (m) t.push('<span class="tag mut">' + esc(m) + '</span>');
+    if (hereDup(s, nn)) t.push('<span class="tag">bu siyahıda artıq var</span>');
+    else if (elsewhere(s, nn).length) t.push('<span class="tag">başqa siyahıda var</span>');
+    if (volWarn(r.c, r.co, isNaN(v) ? null : v)) t.push('<span class="tag">həcm uyğun deyil</span>');
+    if (r.fix || r.k === 'old' || r.conf < 0.85) t.push('<span class="tag">yoxlayın</span>');
+    li.querySelector('.tg').innerHTML = t.join('');
+  });
   updPhotoBtn();
 }
 function updPhotoBtn() {
-  const k = $('#pList').querySelectorAll('li > input:checked').length;
-  $('#pAdd').textContent = k ? 'Seçilənləri əlavə et (' + k + ')' : 'Seçilənləri əlavə et';
-  $('#pAdd').disabled = !k;
+  const k = $('#phList').querySelectorAll('li > input:checked').length;
+  $('#phAdd').textContent = k ? 'Seçilənləri əlavə et (' + k + ')' : 'Seçilənləri əlavə et';
+  $('#phAdd').disabled = !k;
 }
-$('#pList').addEventListener('change', updPhotoBtn);
-$('#pList').addEventListener('input', e => {
+$('#phList').addEventListener('change', updPhotoBtn);
+$('#phList').addEventListener('input', e => {
   if (e.target.classList.contains('ps')) e.target.value = normS(e.target.value).slice(0, 3);
   if (e.target.classList.contains('pn')) e.target.value = normN(e.target.value).slice(0, 10);
+  photoTags();
 });
-$('#pClose').onclick = () => $('#dlgPhoto').close();
-$('#pAdd').onclick = () => {
-  const rows = [...$('#pList').children].filter(li => li.querySelector('input[type=checkbox]').checked);
+$('#phVol').addEventListener('input', photoTags);
+$('#phClose').onclick = () => $('#dlgPhoto').close();
+$('#phAdd').onclick = () => {
+  const p = $('#phName').value.trim(), v = parseVol($('#phVol').value), perr = checkProd(p, v);
+  if (perr) { $('#phSub').textContent = perr; return; }
+  const rows = [...$('#phList').children].filter(li => li.querySelector('input[type=checkbox]').checked);
   const take = []; let bad = 0;
   for (const li of rows) {
-    const s = normS(li.querySelector('.ps').value), n = normN(li.querySelector('.pn').value), err = checkEntry(s, n);
-    li.classList.toggle('bad', !!err); if (err) bad++; else take.push([s, n]);
+    const r = photoRes[+li.dataset.i], s = normS(li.querySelector('.ps').value), n = normN(li.querySelector('.pn').value), err = checkEntry(s, n);
+    li.classList.toggle('bad', !!err); if (err) bad++; else take.push({ s, n, c: r.c, co: r.co, ty: r.ty });
   }
-  if (bad) { $('#pSub').textContent = 'Qırmızı sətirləri düzəldin: seriya 2–3 hərf, nömrə 6–10 rəqəm.'; return; }
-  let added = 0, dups = 0;
-  for (const [s, n] of take) { if (findDup(s, n)) { dups++; continue; } addItem(s, n, 'foto'); added++; }
+  if (bad) { $('#phSub').textContent = 'Qırmızı sətirləri düzəldin: seriya 2–3 hərf, nömrə 6–10 rəqəm.'; return; }
+  let added = 0, dups = 0, other = 0;
+  for (const o of take) {
+    if (hereDup(o.s, o.n)) { dups++; continue; }
+    if (elsewhere(o.s, o.n).length) other++;
+    addItem({ ...o, p, v }, 'foto'); added++;
+  }
+  if (p !== db.prod.p || v !== db.prod.v) setProd(p, v);
   $('#dlgPhoto').close();
   if (added) beep(1150);
-  toast(added + ' marka əlavə olundu' + (dups ? ', ' + dups + ' təkrar keçildi' : ''));
+  toast(added + ' marka əlavə olundu' + (dups ? ', ' + dups + ' təkrar keçildi' : '') + (other ? '. Diqqət: ' + other + ' nömrə başqa siyahıda da var' : ''));
 };
 
-/* ---------- Excel ---------- */
+/* ---------- Excel və ehtiyat nüsxə ---------- */
 let dl = null;
+const HEAD = ['№', 'Seriya', 'Nömrə', 'İçkinin adı', 'Həcm (l)', 'Markada həcm', 'Marka növü', 'Xəbərdarlıq', 'Tarix', 'Saat', 'Mənbə'];
 function slug(t) {
   const m = { 'ə': 'e', 'Ə': 'E', 'ı': 'i', 'İ': 'I', 'ö': 'o', 'Ö': 'O', 'ü': 'u', 'Ü': 'U', 'ş': 's', 'Ş': 'S', 'ç': 'c', 'Ç': 'C', 'ğ': 'g', 'Ğ': 'G' };
   return String(t || '').replace(/[əƏıİöÖüÜşŞçÇğĞ]/g, c => m[c]).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40);
 }
-function fileName() {
-  const d = new Date();
-  return 'Aksiz_' + (slug(state.name) ? slug(state.name) + '_' : '') + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '_' + pad(d.getHours()) + '-' + pad(d.getMinutes()) + '.xlsx';
+function sheetOf(L) {
+  const aoa = [HEAD];
+  L.items.forEach((it, i) => aoa.push([i + 1, it.s, it.n, it.p, it.v === null ? '' : it.v, catTxt(it.c, it.co), it.ty, warnsOf(it, L).join('; '), dmy(it.t), hms(it.t), SRC[it.src] || '']));
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  for (let r = 1; r < aoa.length; r++) for (const c of [1, 2]) { const a = XLSX.utils.encode_cell({ r, c }); if (ws[a]) { ws[a].t = 's'; ws[a].z = '@'; } }
+  ws['!cols'] = [{ wch: 6 }, { wch: 8 }, { wch: 12 }, { wch: 22 }, { wch: 9 }, { wch: 15 }, { wch: 16 }, { wch: 46 }, { wch: 11 }, { wch: 9 }, { wch: 8 }];
+  ws['!autofilter'] = { ref: 'A1:K' + aoa.length };
+  return ws;
 }
-function buildXlsx() {
-  const rows = [['№', 'Seriya', 'Nömrə', 'Tarix', 'Saat', 'Mənbə']];
-  state.items.forEach((it, i) => rows.push([i + 1, it.s, it.n, dmy(it.t), hms(it.t), SRC[it.src] || '']));
-  const ws = XLSX.utils.aoa_to_sheet(rows);
-  for (let r = 1; r < rows.length; r++) for (const c of [1, 2]) { const a = XLSX.utils.encode_cell({ r, c }); ws[a].t = 's'; ws[a].z = '@'; }
-  ws['!cols'] = [{ wch: 6 }, { wch: 9 }, { wch: 13 }, { wch: 12 }, { wch: 10 }, { wch: 9 }];
-  ws['!autofilter'] = { ref: 'A1:F' + rows.length };
-  const cnt = {};
-  state.items.forEach(it => { cnt[it.s] = (cnt[it.s] || 0) + 1; });
+function summaryOf(L) {
   const now = Date.now();
-  const sum = [['Siyahı', state.name || '—'], ['Çıxarılma vaxtı', dmy(now) + ' ' + hms(now)], ['Cəmi marka', state.items.length], [], ['Seriya', 'Say']];
-  Object.keys(cnt).sort().forEach(k => sum.push([k, cnt[k]]));
-  const ws2 = XLSX.utils.aoa_to_sheet(sum);
-  ws2['!cols'] = [{ wch: 18 }, { wch: 26 }];
+  const aoa = [['Siyahı', L.name], ['Yaradılıb', dmy(L.created) + ' ' + hm(L.created)], ['Çıxarılma vaxtı', dmy(now) + ' ' + hms(now)],
+    ['Cəmi marka', L.items.length], ['Xəbərdarlıqlı markalar', L.items.filter(it => warnsOf(it, L).length).length], [], ['İçkinin adı', 'Həcm (l)', 'Say']];
+  const g = new Map();
+  for (const it of L.items) { const k = it.p + '|' + (it.v === null ? '' : it.v); g.set(k, (g.get(k) || 0) + 1); }
+  [...g.entries()].sort((a, b) => b[1] - a[1]).forEach(([k, n]) => { const [p, v] = k.split('|'); aoa.push([p || '(adsız)', v === '' ? '' : +v, n]); });
+  aoa.push([], ['Seriya', 'Say']);
+  const s = {};
+  L.items.forEach(it => { s[it.s] = (s[it.s] || 0) + 1; });
+  Object.keys(s).sort().forEach(k => aoa.push([k, s[k]]));
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [{ wch: 24 }, { wch: 24 }, { wch: 8 }];
+  return ws;
+}
+function sheetName(name, used) {
+  let b = String(name || 'Siyahı').replace(/[\[\]:*?\/\\]/g, ' ').trim().slice(0, 28) || 'Siyahı', n = b, i = 2;
+  while (used.has(n.toLowerCase())) n = b.slice(0, 25) + ' (' + (i++) + ')';
+  used.add(n.toLowerCase());
+  return n;
+}
+function bookOf(lists) {
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Markalar');
-  XLSX.utils.book_append_sheet(wb, ws2, 'Xülasə');
+  if (lists.length === 1) {
+    XLSX.utils.book_append_sheet(wb, sheetOf(lists[0]), 'Markalar');
+    XLSX.utils.book_append_sheet(wb, summaryOf(lists[0]), 'Xülasə');
+  } else {
+    const ov = [['Siyahı', 'Marka sayı', 'Xəbərdarlıq', 'Yaradılıb', 'Son dəyişiklik']];
+    lists.forEach(L => ov.push([L.name, L.items.length, L.items.filter(it => warnsOf(it, L).length).length, dmy(L.created), dmy(L.updated)]));
+    const ws = XLSX.utils.aoa_to_sheet(ov); ws['!cols'] = [{ wch: 32 }, { wch: 11 }, { wch: 12 }, { wch: 12 }, { wch: 15 }];
+    const used = new Set(['siyahılar']);
+    XLSX.utils.book_append_sheet(wb, ws, 'Siyahılar');
+    lists.forEach(L => XLSX.utils.book_append_sheet(wb, sheetOf(L), sheetName(L.name, used)));
+  }
   return XLSX.write(wb, { bookType: 'xlsx', type: 'array', compression: true });
 }
 function download(blob, name) {
@@ -937,34 +1421,65 @@ function download(blob, name) {
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 15000);
 }
-$('#btnExport').onclick = async () => {
-  if (!state.items.length) { toast('Siyahı boşdur'); return; }
-  if (!window.XLSX) { toast('Excel modulu yüklənməyib'); return; }
-  let data;
-  try { data = buildXlsx(); } catch (e) { toast('Excel faylı yaradılmadı: ' + e.message); return; }
-  const name = fileName(), blob = new Blob([data], { type: XMIME });
+function deliver(blob, name, type) {
   if (IN_ART) {
     if (!dl) { toast('Bu baxışda fayl endirmək mümkün deyil'); return; }
-    try { await dl.save({ filename: name, data: blob }); } catch (e) { toast('Fayl saxlanmadı'); }
+    dl.save({ filename: name, data: blob }).catch(() => toast('Fayl saxlanmadı'));
     return;
   }
-  const file = typeof File === 'function' ? new File([blob], name, { type: XMIME }) : null;
-  const touch = matchMedia('(pointer:coarse)').matches;
-  if (file && touch && navigator.canShare && navigator.canShare({ files: [file] })) {
+  const file = typeof File === 'function' ? new File([blob], name, { type }) : null;
+  if (file && matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
     navigator.share({ files: [file], title: name }).catch(e => { if (!e || e.name !== 'AbortError') download(blob, name); });
     return;
   }
   download(blob, name);
   toast('Fayl yükləndi: ' + name);
+}
+function exportLists(lists) {
+  if (!window.XLSX) { toast('Excel modulu yüklənməyib'); return; }
+  if (!lists.some(L => L.items.length)) { toast('Siyahıda marka yoxdur'); return; }
+  let data;
+  try { data = bookOf(lists); } catch (e) { toast('Excel faylı yaradılmadı: ' + e.message); return; }
+  const name = lists.length === 1 ? 'Aksiz_' + (slug(lists[0].name) ? slug(lists[0].name) + '_' : '') + stamp() + '.xlsx' : 'Aksiz_butun_siyahilar_' + stamp() + '.xlsx';
+  deliver(new Blob([data], { type: XMIME }), name, XMIME);
+}
+$('#btnExport').onclick = () => exportLists([cur()]);
+$('#btnAllX').onclick = () => exportLists(db.lists);
+$('#btnBackup').onclick = () => {
+  const data = { app: 'aksiz-skaner', v: 2, exported: Date.now(), cur: db.cur, lists: db.lists, prod: db.prod, recent: db.recent };
+  deliver(new Blob([JSON.stringify(data)], { type: 'application/json' }), 'Aksiz_ehtiyat_' + stamp() + '.json', 'application/json');
 };
+$('#restorePick').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  let j = null;
+  try { j = JSON.parse(await f.text()); } catch (err) { toast('Fayl oxunmadı'); return; }
+  if (!j || j.app !== 'aksiz-skaner' || !Array.isArray(j.lists)) { toast('Bu, Aksiz Skaner ehtiyat faylı deyil'); return; }
+  const lists = j.lists.map(cleanList).filter(Boolean);
+  let add = 0, upd = 0;
+  for (const L of lists) { const ex = db.lists.find(x => x.id === L.id); if (!ex) add++; else if (L.updated > ex.updated) upd++; }
+  if (!add && !upd) { toast('Fayldakı siyahılar telefonda artıq var'); return; }
+  const ok = await ask('Ehtiyat nüsxədən bərpa', 'Faylda ' + lists.length + ' siyahı var: ' + add + ' yeni siyahı əlavə olunacaq, ' + upd + ' siyahı fayldakı daha yeni nüsxə ilə əvəzlənəcək. Telefondakı digər siyahılara toxunulmur.', 'Bərpa et');
+  if (!ok) return;
+  for (const L of lists) {
+    const i = db.lists.findIndex(x => x.id === L.id);
+    if (i < 0) db.lists.push(L); else if (L.updated > db.lists[i].updated) db.lists[i] = L;
+  }
+  saveDB(); refresh(); renderNames();
+  toast('Bərpa olundu: ' + add + ' yeni, ' + upd + ' yenilənmiş siyahı');
+});
 
 /* ---------- Oflayn iş və model yükləmə ---------- */
 function setEng(t, cls) { const e = $('#eng'); e.textContent = t; e.className = 'chip' + (cls ? ' ' + cls : ''); }
 async function swReady() {
   if (IN_ART || !('serviceWorker' in navigator) || !window.isSecureContext) return;
   try {
-    await navigator.serviceWorker.register('sw.js');
-    if (navigator.serviceWorker.controller) return;
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (had) toast('Tətbiqin yeni versiyası hazırdır', 'Yenilə', () => location.reload());
+    });
+    const reg = await navigator.serviceWorker.register('sw.js');
+    if (had) { reg.update().catch(() => {}); return; }
     await new Promise(res => {
       const t = setTimeout(res, 4000);
       navigator.serviceWorker.addEventListener('controllerchange', () => { clearTimeout(t); res(); }, { once: true });
@@ -986,7 +1501,7 @@ async function startEngine() {
     setEng('Hazırdır', 'ok');
     $('#prog').hidden = true;
     $('#progTxt').textContent = IN_ART ? '' : 'Hazırdır. İnternetsiz də işləyəcək.';
-    if (cam.on) setStatus('Nömrə axtarılır…');
+    if (cam.on && !cam.cand) setStatus('Marka axtarılır…');
   } catch (e) {
     setEng('Xəta', 'bad');
     $('#progTxt').textContent = 'Tanıma modeli yüklənmədi (' + (e && e.message || e) + '). İnterneti yoxlayıb səhifəni yeniləyin.';
@@ -994,19 +1509,21 @@ async function startEngine() {
 }
 
 /* ---------- Başlanğıc ---------- */
-loadState();
-$('#listName').value = state.name;
-render();
+loadDB();
+saveDB();
+$('#btnAuto').setAttribute('aria-pressed', String(db.auto));
+renderNames();
+refresh();
+show((location.hash || '#skan').slice(1), true);
 function artMode() {
   /* Claude daxilində baxış: canlı kamera, oflayn rejim və adi endirmə bu çərçivədə qadağandır */
   IN_ART = true;
   if (cam.on) camStop();
-  $('#btnCam').hidden = true;
-  $('#btnPhoto').classList.add('pri', 'wide');
-  $('#btnManual').classList.add('wide');
-  $('#btnPhoto').lastChild.textContent = 'Şəkil çək və ya seç';
+  $('#btnCam').hidden = true; $('#btnAuto').hidden = true; $('#autoTip').hidden = true;
+  $('#btnPhoto').classList.add('pri');
+  $('#tools').style.gridTemplateColumns = 'repeat(2,minmax(0,1fr))';
+  $('#btnPhoto').lastChild.textContent = 'Şəkil çək';
   $('#idleTxt').textContent = 'Bu sınaq baxışında canlı kamera işləmir: «Şəkil çək» ilə markanın yaxından şəklini çəkin. Öz ünvanında açılan tam versiyada kamera canlı oxuyur.';
-  $('#auto').closest('label').hidden = true;
   if ($('#progTxt').textContent.indexOf('İnternetsiz') >= 0) $('#progTxt').textContent = '';
   window.claude.use('downloads').then(ns => { dl = ns; }).catch(() => { dl = null; });
 }
