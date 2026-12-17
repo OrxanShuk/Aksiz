@@ -1,0 +1,71 @@
+AKSİZ SKANER — quraşdırma və istifadə
+====================================
+
+Bu qovluq hazır veb tətbiqdir. Telefonda işləməsi üçün onu bir dəfə HTTPS
+ünvanına yerləşdirmək lazımdır. Skan olunan nömrələr heç bir serverə
+göndərilmir: oxuma da, siyahı da telefonun öz içində qalır. Serverdə yalnız
+proqramın faylları durur.
+
+
+1. YERLƏŞDİRMƏ (birini seçin, kompüterdən edilir)
+-------------------------------------------------
+A) GitHub Pages (pulsuz)
+   1. github.com-da hesab açın və yeni repo yaradın (Public).
+   2. "Add file" -> "Upload files" ilə bu qovluğun İÇİNDƏKİ hər şeyi
+      (index.html, sw.js, manifest.webmanifest, vendor, models, fonts,
+      icons, licenses ...) qovluq quruluşunu saxlayaraq yükləyin.
+   3. Settings -> Pages -> Branch: main, qovluq: / (root) -> Save.
+   4. 1-2 dəqiqə sonra ünvan: https://<istifadəçi-adı>.github.io/<repo-adı>/
+
+B) Netlify Drop (pulsuz)
+   1. https://app.netlify.com/drop ünvanını açın, pulsuz hesabla daxil olun.
+   2. Bu qovluğu səhifəyə sürüşdürüb buraxın.
+   3. https://....netlify.app ünvanı veriləcək.
+
+C) İdarənin öz veb serveri — yalnız HTTPS ilə (kamera HTTPS olmadan açılmır).
+
+
+2. TELEFONDA QURAŞDIRMA (hər əməkdaş bir dəfə)
+----------------------------------------------
+1. Ünvanı Wi-Fi ilə açın. Yuxarıda "Hazırdır" yazısını gözləyin
+   (ilk dəfə təxminən 28 MB yüklənir).
+2. Ana ekrana əlavə edin:
+   - iPhone (Safari): Paylaş düyməsi -> "Ana ekrana əlavə et".
+   - Android (Chrome): ⋮ menyu -> "Ana ekrana əlavə et" və ya "Tətbiqi quraşdır".
+3. Ana ekrandakı ikonla tətbiqi bir dəfə İNTERNETLƏ açın və yenə "Hazırdır"
+   yazısını gözləyin (iPhone ana ekran tətbiqi üçün faylları ayrıca yükləyir).
+   Bundan sonra internetsiz işləyir.
+
+Tələblər: iPhone — iOS 16.4 və daha yeni; Android — Chrome-un son versiyası.
+
+
+3. İSTİFADƏ
+-----------
+- "Kameranı aç": telefonu markaya 10-15 sm yaxın tutun, seriya və nömrəni
+  ağ çərçivənin ortasına salın. Nömrə 2-3 kadrda eyni oxunanda ekranda böyük
+  görünür və kəsiyi göstərilir — müqayisə edib "Əlavə et" basın.
+  Səhvdirsə "Düzəlt", lazım deyilsə "Keç".
+- "Avtomatik əlavə et": yalnız tam aydın oxunan yeni format (3 hərf + 8
+  rəqəm) nömrələri təsdiqsiz yazır; qalanları yenə təsdiq istəyir.
+- "Şəkildən": çəkilmiş və ya qalereyadakı şəkildəki bütün nömrələri birdən
+  oxuyur. Hər sətri kəsiklə müqayisə edib əlavə edin.
+- "Əl ilə yaz": oxunmayan markanı əllə əlavə etmək üçün.
+- Təkrar marka siyahıya ikinci dəfə yazılmır, xəbərdarlıq çıxır.
+- Siyahıda karandaş — düzəltmək, çarpaz — silmək ("Geri qaytar" ilə bərpa olunur).
+- "Excel-ə çıxar": telefonda paylaşma pəncərəsi açılır (WhatsApp, poçt,
+  Fayllar). Faylda iki vərəq var: "Markalar" (№, Seriya, Nömrə, Tarix, Saat,
+  Mənbə) və "Xülasə" (seriyalar üzrə say). Nömrələr mətn kimi yazılır, öndəki
+  sıfırlar itmir.
+
+
+4. VACİB
+--------
+- Siyahı yalnız həmin telefonda saxlanılır. Brauzer məlumatları silinərsə,
+  siyahı da silinir — işi bitirən kimi Excel-ə çıxarın.
+- Oxuma 100% deyil (məsələn 6 ilə 8 qarışa bilər). Ona görə hər nömrə
+  kəsiyi ilə birlikdə göstərilir — təsdiqləməzdən əvvəl baxın.
+- Köhnə 2 hərfli markalar üçün nömrədə 6-9 rəqəm qəbul olunur və "köhnə"
+  işarəsi ilə göstərilir.
+- Yeniləmə: faylları yenisi ilə əvəz edin və sw.js faylındakı VERSION
+  dəyərini dəyişin (məs. aksiz-skaner-v2). Telefonlar növbəti açılışda
+  yeni versiyanı götürəcək.
