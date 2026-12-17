@@ -26,10 +26,12 @@ Aksiz Skaner — istifadə olunan açıq mənbəli komponentlər
    Lisenziya: Apache License 2.0 (mətn: licenses/Apache-2.0.txt).
    Copyright (C) 2012-present SheetJS LLC.
 
-3. PaddleOCR modelləri  (models/det.onnx = PP-OCRv3 det, models/rec.onnx = PP-OCRv3 rec,
-   models/cls.onnx = PP-OCR mobile v2.0 bucaq təsnifatçısı)
+3. PaddleOCR modelləri  (models/det.onnx = PP-OCRv3 det,
+   models/cls.onnx = PP-OCR mobile v2.0 bucaq təsnifatçısı,
+   models/rec-latin.onnx = PP-OCRv5 Latin mobile rec — Azərbaycan hərfləri daxil)
    Lisenziya: Apache License 2.0 (mətn: licenses/Apache-2.0.txt).
-   Copyright (c) PaddlePaddle Authors. ONNX formatına çevirmə: RapidOCR layihəsi (Apache 2.0).
+   Copyright (c) PaddlePaddle Authors. ONNX formatına çevirmə: det və cls — RapidOCR layihəsi,
+   rec-latin — oar-ocr layihəsi (github.com/GreatV/oar-ocr, buraxılış v0.3.0); hər ikisi Apache 2.0.
 
 4. Literata şrifti  (fonts/*.woff2)
    Lisenziya: SIL Open Font License 1.1 (mətn: licenses/OFL-1.1-Literata.txt).

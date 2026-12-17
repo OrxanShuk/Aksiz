@@ -1,6 +1,6 @@
 /* Aksiz Skaner — oflayn iş üçün service worker.
    Qabıq faylları quraşdırmada, böyük model faylları ilk istifadədə keşə yazılır. */
-const VERSION = 'aksiz-skaner-v2';
+const VERSION = 'aksiz-skaner-v4';
 const SHELL = [
   './',
   'index.html',
@@ -18,9 +18,9 @@ const SHELL = [
   'vendor/xlsx.mini.min.js'
 ];
 
-/* Böyük fayllar (~28 MB). Yeniləmədə köhnə keşdən köçürülür ki, yenidən yüklənməsin.
+/* Böyük fayllar (~26 MB). Yeniləmədə köhnə keşdən köçürülür ki, yenidən yüklənməsin.
    Bu fayllardan birini dəyişsəniz, adını da dəyişin (məs. models/rec-v2.onnx). */
-const BIG = ['vendor/ort-wasm-simd-threaded.wasm', 'models/det.onnx', 'models/cls.onnx', 'models/rec.onnx'];
+const BIG = ['vendor/ort-wasm-simd-threaded.wasm', 'models/det.onnx', 'models/cls.onnx', 'models/rec-latin.onnx'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
