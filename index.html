@@ -15,6 +15,8 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:light dark;--bg:#F5F8FA;--card:#FFFFFF;--input:#FFFFFF;--line:#E3E9EE;--ib:#CFD9E1;--ink:#0B1A26;--mut:#546575;--pri:#0072A6;--on:#FFFFFF;--link:#0072A6;--code:#00648F;--acc:#C8102E;--accbg:#FBE7EA;--mutbg:#EDF1F4;--ok:#2E7D32;--oktx:#256B2A;--okbg:#E6F2E7;--cam:#0C1218;--frame:#3CC6F2;--seen:#4ADE80;--dupc:#FF6B7A;--shadow:0 1px 2px rgba(11,26,38,.05),0 6px 20px rgba(11,26,38,.06)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B141B;--card:#121E27;--input:#0E1820;--line:#1F2E3A;--ib:#2B3D4B;--ink:#E8F0F5;--mut:#93A6B5;--pri:#38B6E8;--on:#04202D;--link:#5CCBF2;--code:#5CCBF2;--acc:#FF6B7A;--accbg:#3A1820;--mutbg:#1A2731;--ok:#4CC35B;--oktx:#6FD07B;--okbg:#13291B;--cam:#05090D;--shadow:none}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0B141B;--card:#121E27;--input:#0E1820;--line:#1F2E3A;--ib:#2B3D4B;--ink:#E8F0F5;--mut:#93A6B5;--pri:#38B6E8;--on:#04202D;--link:#5CCBF2;--code:#5CCBF2;--acc:#FF6B7A;--accbg:#3A1820;--mutbg:#1A2731;--ok:#4CC35B;--oktx:#6FD07B;--okbg:#13291B;--cam:#05090D;--shadow:none}
@@ -22,7 +24,7 @@
 *{box-sizing:border-box;min-width:0}
 html{touch-action:pan-x pan-y}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 button,.btn{font:inherit;font-weight:600;font-size:16px;min-height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--ib);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,background-color .15s ease}
 button:active,.btn:active{transform:scale(.98)}
 button:disabled{opacity:.45;cursor:default;transform:none}
@@ -82,7 +84,7 @@ h1,h2,h3{font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
 .cam.live .aim{display:block}
 .aim.seen{border-color:var(--seen)}
 .aim.dup{border-color:var(--dupc)}
-.hint{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;color:#fff;font-size:14px;font-weight:500;display:none;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.hint{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;color:#fff;font-size:14px;font-weight:500;display:none;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
 .cam.live .hint{display:block}
 .idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;color:#E8F0F5;text-align:center}
 .cam.live .idle{display:none}
@@ -95,6 +97,11 @@ h1,h2,h3{font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
 .torch{position:absolute;top:8px;right:10px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:none}
 .cam.live .torch.on{display:inline-flex}
 .torch[aria-pressed=true]{background:#F5C542;color:#10131A}
+.rot{position:absolute;z-index:2;right:10px;bottom:8px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:none}
+.cam.live .rot{display:inline-flex}
+.rot[aria-pressed=true]{background:var(--frame);color:#04202D}
+.cam.vert{height:min(60vh,110vw)}
+.cam.vert .aim{left:50%;right:auto;top:10%;bottom:10%;height:auto;width:min(20vw,152px);transform:translateX(-50%)}
 .read{padding:14px 16px 4px}
 .code{font-weight:800;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.01em;color:var(--mut);overflow-wrap:anywhere}
 .code.on{color:var(--code)}
@@ -118,7 +125,18 @@ h1,h2,h3{font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
 .pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,6.5em);gap:10px;margin-top:12px}
 .pv label,.fl{display:grid;gap:4px;font-size:12px;font-weight:500;color:var(--mut)}
 .pv input{font-weight:600;color:var(--ink)}
-.cand .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.sug{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.sug b{color:var(--ink);font-weight:600}
+.pick{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.pick::-webkit-scrollbar{display:none}
+.pick:empty{display:none}
+.db .pick,.db .sug{margin-top:-4px}
+.pick button{flex:none;min-height:40px;padding:0 14px;font-size:15px;font-weight:600;border-radius:99px;background:var(--input);white-space:nowrap}
+.pick button span{font-weight:500;color:var(--mut)}
+.pick button.on{background:var(--pri);border-color:var(--pri);color:var(--on)}
+.pick button.on span{color:inherit}
+.cand .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px -14px -14px;padding:10px 14px 14px;position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:3;background:var(--card);border-radius:0 0 20px 20px}
+.read{scroll-margin-top:8px}
 .cand .row button{min-height:48px;padding:0 10px}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 16px 4px}
 .tools .wide{grid-column:1/-1;min-height:52px;font-size:17px}
@@ -132,6 +150,7 @@ h1,h2,h3{font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
     <div class="aim" id="aim"></div>
     <input class="zoom" id="zoom" type="range" aria-label="Yaxınlaşdırma">
     <button class="torch" id="btnTorch" type="button" aria-label="Fənər" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10l-2 6v4l-2 2v8h-2v-8l-2-2V8L7 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+    <button class="rot" id="btnRot" type="button" aria-label="Çərçivəni dikinə çevir" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H7a2 2 0 0 0-2 2v3"/><path d="M9 2l3 3-3 3"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1"/></g></svg></button>
     <p class="hint">Markanı çərçivəyə salın</p>
     <div class="idle" id="idle">
       <svg class="ill" viewBox="0 0 320 124" aria-hidden="true">
@@ -139,7 +158,7 @@ h1,h2,h3{font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
         <rect x="4" y="12" width="104" height="100" rx="50" fill="#f4f1ea"/>
         <rect x="22" y="44" width="34" height="34" fill="#1d232c" opacity=".85"/>
         <circle cx="86" cy="62" r="20" fill="#e2672f"/><circle cx="86" cy="62" r="11" fill="#2b6a8c"/>
-        <g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" fill="#1d232c" text-anchor="middle">
+        <g font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" fill="#1d232c" text-anchor="middle">
           <text x="210" y="38" font-size="12">Alkoqollu içkilər</text>
           <text x="210" y="53" font-size="11">0,250 litrədək</text>
           <text x="210" y="69" font-size="12" font-weight="600">DAXİLİ İSTEHSAL</text>
@@ -161,9 +180,11 @@ h1,h2,h3{font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
       <p class="note" id="candNote"></p>
       <div class="sr" id="candSer" hidden><span>Seriya</span><span class="lts" id="candLts"></span><small>Hərf səhvdirsə, üstünə toxunun</small></div>
       <div class="pv">
-        <label>İçkinin adı<input id="cName" list="names" autocomplete="off" autocapitalize="words" placeholder="Mamedoff"></label>
+        <label>İçkinin adı<input id="cName" autocomplete="off" autocapitalize="words" placeholder="Mamedoff"></label>
         <label>Həcm, l<input id="cVol" inputmode="decimal" autocomplete="off" placeholder="0,75"></label>
       </div>
+      <p class="sug" id="cSug" hidden></p>
+      <div class="pick" id="cPick" aria-label="İçki seçimi"></div>
       <p class="err" id="cErr" role="alert"></p>
       <div class="row"><button class="pri" id="candAdd" type="button">Əlavə et</button><button id="candEdit" type="button">Düzəlt</button><button id="candSkip" type="button">Keç</button></div>
     </div>
@@ -243,6 +264,12 @@ h1,h2,h3{font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
     <p class="small">Bütün siyahıları bir fayla yazın. Telefonu dəyişəndə və ya məlumat silinəndə həmin fayldan bərpa edə bilərsiniz.</p>
     <div class="row"><button id="btnBackup" type="button">Fayla yaz</button><label class="btn"><input type="file" id="restorePick" accept=".json,application/json">Fayldan bərpa et</label></div>
   </div>
+  <div class="box">
+    <h3>İçki kataloqu</h3>
+    <p class="small" id="catInfo"></p>
+    <div class="row"><label class="btn"><input type="file" id="catPick" accept=".xlsx,.xls,.csv,.txt">Excel-dən yüklə</label><button id="catClear" type="button" hidden>Yüklənəni sil</button></div>
+    <p class="small">Faylın A sütununda içkinin adı, B sütununda həcmi olsun. Başlıq sətri olsa da olar.</p>
+  </div>
 </section>
 </main>
 
@@ -296,9 +323,11 @@ dialog form{margin:0}
       <label>Nömrə<input id="eNum" maxlength="10" inputmode="numeric" autocomplete="off" placeholder="20265041"></label>
     </div>
     <div class="pv" style="margin:0">
-      <label>İçkinin adı<input id="eName" list="names" autocomplete="off" autocapitalize="words" placeholder="Mamedoff"></label>
+      <label>İçkinin adı<input id="eName" autocomplete="off" autocapitalize="words" placeholder="Mamedoff"></label>
       <label>Həcm, l<input id="eVol" inputmode="decimal" autocomplete="off" placeholder="0,75"></label>
     </div>
+    <p class="sug" id="eSug" hidden></p>
+    <div class="pick" id="ePick" aria-label="İçki seçimi"></div>
     <p class="small" id="eMeta"></p>
     <p class="err" id="eErr" role="alert"></p>
   </div>
@@ -308,8 +337,8 @@ dialog form{margin:0}
 <dialog id="dlgProd"><form id="fProd">
   <div class="dh"><h3 tabindex="-1" id="pdTitle">İçki</h3><p class="small">Seçdiyiniz içki növbəti markalara avtomatik yazılacaq.</p></div>
   <div class="db">
-    <div class="chips" id="pdRecent"></div>
-    <label class="fl">İçkinin adı<input id="pdName" list="names" autocomplete="off" autocapitalize="words" placeholder="Mamedoff"></label>
+    <label class="fl">İçkinin adı<input id="pdName" autocomplete="off" autocapitalize="words" placeholder="Yazın: Mam…"></label>
+    <div class="pick" id="pdPick" aria-label="İçki seçimi"></div>
     <label class="fl">Həcm, litr<input id="pdVol" inputmode="decimal" autocomplete="off" placeholder="0,75"></label>
     <div class="chips" id="pdVols"></div>
     <p class="err" id="pdErr" role="alert"></p>
@@ -321,9 +350,11 @@ dialog form{margin:0}
   <div class="dh"><h3 id="phTitle" tabindex="-1">Şəkil oxunur…</h3><p class="small" id="phSub"></p></div>
   <div class="db">
     <div class="pv" id="phProd" style="margin:0" hidden>
-      <label>İçkinin adı (hamısına)<input id="phName" list="names" autocomplete="off" autocapitalize="words" placeholder="Mamedoff"></label>
+      <label>İçkinin adı (hamısına)<input id="phName" autocomplete="off" autocapitalize="words" placeholder="Mamedoff"></label>
       <label>Həcm, l<input id="phVol" inputmode="decimal" autocomplete="off" placeholder="0,75"></label>
     </div>
+    <p class="sug" id="phSug" hidden></p>
+    <div class="pick" id="phPick" aria-label="İçki seçimi" hidden></div>
     <ul class="plist" id="phList"></ul>
   </div>
   <div class="df"><button type="button" id="phClose">Bağla</button><button type="button" class="pri" id="phAdd" disabled>Seçilənləri əlavə et</button></div>
@@ -352,7 +383,6 @@ dialog form{margin:0}
   <div class="df"><button type="button" id="aNo">Ləğv et</button><button type="button" class="pri" id="aYes">Bəli</button></div>
 </dialog>
 
-<datalist id="names"></datalist>
 <div class="toast" id="toast" hidden><span id="toastTxt"></span><button type="button" id="toastAct" hidden></button></div>
 
 <script src="vendor/ort.wasm.min.js"></script>
@@ -753,7 +783,7 @@ const ocr = (() => {
   }
 
   /* Şəkil: bütün sətirləri oxu, nömrələri tap, yanındakı həcm və növ yazılarını götür */
-  async function readPhoto(img, onStep) {
+  async function photoPass(img, onStep) {
     const bs = await detect(img, { maxSide: 1280, minSide: 736 });
     const list = bs.map(b => {
       const P = b.pts, w = Math.hypot(P[0][0] - P[1][0], P[0][1] - P[1][1]), h = Math.hypot(P[0][0] - P[3][0], P[0][1] - P[3][1]);
@@ -786,7 +816,26 @@ const ocr = (() => {
       }
       found.set(key, { ...L.code, key, conf: L.conf, raw: L.txt, crop: L.crop, y: L.g.y0, x: L.g.x0, c, co, ty });
     }
-    return [...found.values()].sort((a, b) => a.y - b.y || a.x - b.x);
+    /* Dik və yan sətirlər: uzunluqları və içlərindən çıxan nömrələr */
+    const v = { found, tallLen: 0, wideLen: 0, tallCodes: 0, wideCodes: 0 };
+    for (const L of lines) {
+      const gw = L.g.x1 - L.g.x0, gh = L.g.y1 - L.g.y0;
+      if (gh > gw * 1.5) { v.tallLen += gh; if (L.code) v.tallCodes++; }
+      else if (gw > gh * 1.5) { v.wideLen += gw; if (L.code) v.wideCodes++; }
+    }
+    return v;
+  }
+  async function readPhoto(img, onStep) {
+    const a = await photoPass(img, onStep);
+    /* Butulkaya boyuna vurulmuş markalar: sətirlərin çoxu dikdirsə, şəkil 90° döndərilib bir də oxunur */
+    if ((a.tallCodes && a.tallCodes >= a.wideCodes) || a.tallLen > a.wideLen * 1.2) {
+      const W = img.width, b = await photoPass(turn(img, 1), onStep);
+      for (const [k, r] of b.found) {
+        const o = a.found.get(k);
+        if (!o || o.conf < r.conf) a.found.set(k, { ...r, y: r.x, x: W - r.y });
+      }
+    }
+    return [...a.found.values()].sort((a, b) => a.y - b.y || a.x - b.x);
   }
 
   return { load, readROI, readMeta, readPhoto, ready: () => !!S };
@@ -795,7 +844,7 @@ window.AksizOCR = ocr;
 window.AksizParse = { code: parseCode, cat: parseCat, typ: parseTyp, vol: parseVol };
 
 /* ---------- Məlumat: adlı siyahılar ---------- */
-let db = null, idx = new Map(), lastAdded = null;
+let db = null, idx = new Map(), lastAdded = null, catCache = null;
 const SRC = { cam: 'Kamera', foto: 'Şəkil', el: 'Əl ilə' };
 const newList = name => ({ id: uid(), name, created: Date.now(), updated: Date.now(), items: [] });
 function cleanItem(it) {
@@ -819,9 +868,10 @@ function loadDB() {
     const lists = j.lists.map(cleanList).filter(Boolean);
     if (lists.length) {
       const pr = j.prod || {};
-      db = { v: 2, lists, cur: lists.some(L => L.id === j.cur) ? j.cur : lists[0].id, auto: !!j.auto,
+      db = { v: 2, lists, cur: lists.some(L => L.id === j.cur) ? j.cur : lists[0].id, auto: !!j.auto, vert: !!j.vert,
         prod: { p: typeof pr.p === 'string' ? pr.p : '', v: num(pr.v) },
-        recent: Array.isArray(j.recent) ? j.recent.filter(r => r && typeof r.p === 'string' && r.p).slice(0, 8).map(r => ({ p: r.p, v: num(r.v) })) : [], fixes: cleanFixes(j.fixes) };
+        recent: Array.isArray(j.recent) ? j.recent.filter(r => r && typeof r.p === 'string' && r.p).slice(0, 8).map(r => ({ p: r.p, v: num(r.v) })) : [], fixes: cleanFixes(j.fixes),
+        catalog: Array.isArray(j.catalog) ? j.catalog.filter(c => c && typeof c.p === 'string' && c.p.trim()).slice(0, 3000).map(c => ({ p: c.p.trim().slice(0, 80), v: num(c.v) })) : [] };
       return;
     }
   }
@@ -831,7 +881,7 @@ function loadDB() {
     const o = JSON.parse(localStorage.getItem(KEY1) || 'null');
     if (o && Array.isArray(o.items)) { if (o.name) first.name = String(o.name); first.items = o.items.map(cleanItem).filter(Boolean); }
   } catch (e) { /* köhnə məlumat yoxdur */ }
-  db = { v: 2, lists: [first], cur: first.id, auto: false, prod: { p: '', v: null }, recent: [], fixes: {} };
+  db = { v: 2, lists: [first], cur: first.id, auto: false, vert: false, prod: { p: '', v: null }, recent: [], fixes: {}, catalog: [] };
 }
 function reindex() {
   idx = new Map();
@@ -842,7 +892,7 @@ function reindex() {
   });
 }
 function saveDB() {
-  reindex();
+  reindex(); catCache = null;
   try { localStorage.setItem(KEY2, JSON.stringify(db)); return true; }
   catch (e) { toast('Diqqət: məlumat telefonun yaddaşına yazılmadı'); return false; }
 }
@@ -876,7 +926,7 @@ function setProd(p, v) {
   p = String(p || '').trim(); v = num(v);
   db.prod = { p, v };
   if (p) db.recent = [{ p, v }].concat(db.recent.filter(r => !(r.p === p && r.v === v))).slice(0, 8);
-  saveDB(); renderProd(); renderNames();
+  saveDB(); renderProd();
 }
 
 /* ---------- Kiçik köməkçilər ---------- */
@@ -934,12 +984,91 @@ window.addEventListener('hashchange', () => show(location.hash.slice(1), true));
 $('#ttl').onclick = () => show('lists');
 
 /* ---------- Görüntüləmə ---------- */
-function renderNames() {
-  const seen = new Set(), names = [];
-  for (const r of db.recent) if (r.p && !seen.has(r.p)) { seen.add(r.p); names.push(r.p); }
-  for (const L of db.lists) for (const it of L.items) if (it.p && !seen.has(it.p) && names.length < 60) { seen.add(it.p); names.push(it.p); }
-  $('#names').innerHTML = names.map(n => '<option value="' + esc(n) + '"></option>').join('');
+/* ---------- İçki kataloqu: bütün siyahılardakı adlar + fayldan yüklənənlər ---------- */
+/* Axtarış açarı: böyük-kiçik hərf və ə/e, ı/i, ş/s kimi fərqlər nəzərə alınmır */
+const FOLD = { 'ə': 'e', 'ı': 'i', 'ö': 'o', 'ü': 'u', 'ş': 's', 'ç': 'c', 'ğ': 'g' };
+const nkey = s => String(s || '').trim().toLowerCase().replace(/\u0307/g, '').replace(/[əıöüşçğ]/g, c => FOLD[c]).replace(/\s+/g, ' ');
+const pkey = (p, v) => nkey(p) + '|' + (v == null || isNaN(v) ? '' : v);
+function catalog() {
+  if (catCache) return catCache;
+  const m = new Map();
+  const put = (p, v, t, n) => {
+    p = String(p || '').trim(); if (!p) return;
+    v = num(v);
+    const k = pkey(p, v), o = m.get(k) || { p, v, n: 0, t: 0, w: nkey(p).split(' ') };
+    o.n += n; if (t > o.t) o.t = t; m.set(k, o);
+  };
+  for (const L of db.lists) for (const it of L.items) put(it.p, it.v, it.t, 1);
+  for (const c of db.catalog) put(c.p, c.v, 0, 0);
+  const now = Date.now();
+  db.recent.forEach((r, i) => put(r.p, r.v, now - i, 0));
+  /* Eyni adın həcmli variantı varsa, həcmsizini təklif etmə */
+  const withVol = new Set([...m.values()].filter(o => o.v != null).map(o => nkey(o.p)));
+  return (catCache = [...m.values()].filter(o => o.v != null || !withVol.has(nkey(o.p))));
 }
+/* Yazılan hər söz adın hansısa sözünün başlanğıcı olmalıdır: «rus st» → «Russkiy Standart» */
+function matchProds(q, max) {
+  const qs = nkey(q).split(' ').filter(Boolean);
+  if (!qs.length) return [];
+  const res = [];
+  for (const o of catalog()) {
+    let sc = 0;
+    for (const w of qs) {
+      const i = o.w.findIndex(x => x.startsWith(w));
+      if (i >= 0) sc += i === 0 ? 4 : 2; else if (nkey(o.p).includes(w)) sc += 1; else { sc = -1; break; }
+    }
+    if (sc > 0) res.push([sc, o]);
+  }
+  res.sort((a, b) => b[0] - a[0] || b[1].t - a[1].t || b[1].n - a[1].n || a[1].p.localeCompare(b[1].p, 'az'));
+  return res.slice(0, max).map(x => x[1]);
+}
+function recentProds(max) {
+  const out = [], seen = new Set();
+  const add = (p, v) => { const k = pkey(p, v); if (!p || seen.has(k)) return; seen.add(k); out.push({ p, v }); };
+  for (const r of db.recent) add(r.p, r.v);
+  for (const o of catalog().slice().sort((a, b) => b.t - a.t || b.n - a.n)) { if (out.length >= max) break; add(o.p, o.v); }
+  return out.slice(0, max);
+}
+/* Ad xanasının altında düymələr: boş xanada son içkilər, yazanda uyğun gələnlər */
+function picker(nameSel, volSel, boxSel, after) {
+  const nm = $(nameSel), vl = $(volSel), box = $(boxSel);
+  let typed = false, items = [];
+  const draw = () => {
+    const q = nm.value.trim(), v = parseVol(vl.value), cur = pkey(q, isNaN(v) ? null : v);
+    items = typed && q ? matchProds(q, 8) : recentProds(8);
+    const at = items.findIndex(o => pkey(o.p, o.v) === cur);
+    if (at > 0) items.unshift(items.splice(at, 1)[0]);
+    box.innerHTML = items.map((o, i) => '<button type="button" data-i="' + i + '"' + (pkey(o.p, o.v) === cur ? ' class="on"' : '') + '>' +
+      esc(o.p) + (o.v ? ' <span>· ' + esc(fmtVol(o.v)) + ' l</span>' : '') + '</button>').join('');
+  };
+  nm.addEventListener('input', () => { typed = true; draw(); });
+  vl.addEventListener('input', draw);
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]'), o = b && items[+b.dataset.i];
+    if (!o) return;
+    nm.value = o.p; if (o.v) vl.value = fmtVol(o.v);
+    typed = false; draw();
+    if (after) after(o);
+  });
+  return { draw() { typed = false; draw(); } };
+}
+/* Eyni partiyanın şüşələrində markalar adətən ardıcıl nömrəli olur: ən yaxın nömrənin içkisini təklif et */
+const NEAR = 300;
+function nearProd(s, n) {
+  const x = parseInt(n, 10);
+  if (!s || !n || !isFinite(x)) return null;
+  let b = null;
+  for (const L of db.lists) for (const it of L.items) {
+    if (it.s !== s || it.n.length !== n.length || !it.p) continue;
+    const d = Math.abs(parseInt(it.n, 10) - x);
+    if (d > NEAR) continue;
+    const here = L.id === db.cur;
+    if (!b || d < b.d || (d === b.d && (here && !b.here || here === b.here && it.t > b.it.t))) b = { d, it, here, L };
+  }
+  return b && { p: b.it.p, v: b.it.v, s: b.it.s, n: b.it.n, d: b.d, here: b.here, list: b.L.name };
+}
+const nearTxt = x => 'Yaxın nömrəyə görə: <b>' + esc(x.p + (x.v ? ' · ' + fmtVol(x.v) + ' l' : '')) + '</b> (' + esc(x.s + ' ' + x.n) +
+  (x.here ? '' : ', «' + esc(x.list) + '»') + ')';
 function renderProd() {
   const P = db.prod, el = $('#prodTxt');
   el.textContent = P.p ? P.p + (P.v ? ' · ' + fmtVol(P.v) + ' l' : '') : 'Seçilməyib — toxunub seçin';
@@ -1008,6 +1137,7 @@ $('#list').addEventListener('click', e => {
   if (b.dataset.act === 'del') removeItem(id); else openEdit('edit', it);
 });
 function renderLists() {
+  renderCat();
   $('#lists').innerHTML = db.lists.slice().sort((a, b) => b.updated - a.updated).map(L =>
     '<li data-id="' + esc(L.id) + '"' + (L.id === db.cur ? ' class="on"' : '') + '><button class="lo" type="button" data-act="open"><b>' + esc(L.name) +
     '</b><span>' + L.items.length + ' marka · ' + esc(dmy(L.updated)) + '</span>' + (L.id === db.cur ? '<em>açıqdır</em>' : '') +
@@ -1072,8 +1202,7 @@ $('#dlgAct').addEventListener('click', async e => {
 /* ---------- İçki seçimi ---------- */
 function openProd() {
   $('#pdName').value = db.prod.p; $('#pdVol').value = fmtVol(db.prod.v); $('#pdErr').textContent = '';
-  $('#pdRecent').innerHTML = db.recent.map((r, i) => '<button type="button" data-r="' + i + '">' + esc(r.p + (r.v ? ' · ' + fmtVol(r.v) + ' l' : '')) + '</button>').join('');
-  $('#pdRecent').hidden = !db.recent.length;
+  pdPick.draw();
   markVols();
   openDlg('#dlgProd', db.prod.p ? null : '#pdName');
 }
@@ -1083,11 +1212,7 @@ function markVols() {
 }
 $('#prodBar').onclick = openProd;
 $('#pdVols').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; $('#pdVol').value = fmtVol(+b.dataset.v); markVols(); });
-$('#pdRecent').addEventListener('click', e => {
-  const b = e.target.closest('button[data-r]'); if (!b) return;
-  const r = db.recent[+b.dataset.r]; if (!r) return;
-  $('#pdName').value = r.p; $('#pdVol').value = fmtVol(r.v); markVols();
-});
+const pdPick = picker('#pdName', '#pdVol', '#pdPick', () => markVols());
 $('#pdVol').addEventListener('input', markVols);
 $('#pdCancel').onclick = () => $('#dlgProd').close();
 $('#fProd').addEventListener('submit', e => {
@@ -1099,7 +1224,17 @@ $('#fProd').addEventListener('submit', e => {
 });
 
 /* ---------- Əl ilə yazma / düzəltmə ---------- */
-let editCtx = null;
+let editCtx = null, eAuto = false;
+const ePick = picker('#eName', '#eVol', '#ePick');
+/* Əl ilə yazanda: nömrə tam olanda yaxın nömrənin içkisi ad xanasına özü yazılır (ad əl ilə dəyişilməyibsə) */
+function eNear() {
+  if (!editCtx || editCtx.mode === 'edit') return;
+  const s = normS($('#eSer').value), n = normN($('#eNum').value), x = checkEntry(s, n) ? null : nearProd(s, n), nm = $('#eName');
+  if (x && (eAuto || !nm.value.trim() || nm.value.trim() === db.prod.p)) { nm.value = x.p; $('#eVol').value = fmtVol(x.v); eAuto = true; ePick.draw(); }
+  $('#eSug').hidden = !x; $('#eSug').innerHTML = x ? nearTxt(x) : '';
+}
+$('#eSer').addEventListener('input', eNear); $('#eNum').addEventListener('input', eNear);
+$('#eName').addEventListener('input', () => { eAuto = false; });
 function openEdit(mode, it, pre) {
   editCtx = { mode, id: it ? it.id : null, meta: pre ? { c: pre.c, co: pre.co, ty: pre.ty } : it ? { c: it.c, co: it.co, ty: it.ty } : { c: null, co: false, ty: '' } };
   $('#eTitle').textContent = mode === 'edit' ? 'Markanı düzəlt' : mode === 'cand' ? 'Oxunanı düzəlt' : 'Markanı əl ilə yaz';
@@ -1108,6 +1243,7 @@ function openEdit(mode, it, pre) {
   $('#eName').value = it ? it.p : pre && pre.p !== undefined ? pre.p : db.prod.p;
   $('#eVol').value = it ? fmtVol(it.v) : pre && pre.v !== undefined ? fmtVol(pre.v) : fmtVol(db.prod.v);
   $('#eMeta').textContent = metaTxt(editCtx.meta.c, editCtx.meta.co, editCtx.meta.ty);
+  eAuto = false; $('#eSug').hidden = true; ePick.draw();
   $('#eErr').textContent = '';
   $('#eDel').hidden = mode !== 'edit';
   openDlg('#dlgEdit', mode === 'add' ? '#eSer' : null);
@@ -1224,16 +1360,24 @@ const roiE = document.createElement('canvas');
 function grabROI(ext) {
   const vw = vid.videoWidth, vh = vid.videoHeight;
   if (!vw || !vh) return null;
-  const vr = vid.getBoundingClientRect(), ar = aim.getBoundingClientRect();
+  const vr = vid.getBoundingClientRect(), ar = aim.getBoundingClientRect(), vert = ar.height > ar.width;
   const sc = Math.max(vr.width / vw, vr.height / vh), ox = (vr.width - vw * sc) / 2, oy = (vr.height - vh * sc) / 2;
   let sx = (ar.left - vr.left - ox) / sc, sy = (ar.top - vr.top - oy) / sc, sw = ar.width / sc, sh = ar.height / sc;
-  if (ext) { const ey = sh * ext, ex = sw * 0.04; sx -= ex; sw += 2 * ex; sy -= ey; sh += 2 * ey; }
+  if (ext) {
+    const ey = vert ? sh * 0.04 : sh * ext, ex = vert ? sw * ext : sw * 0.04;
+    sx -= ex; sw += 2 * ex; sy -= ey; sh += 2 * ey;
+  }
   const x0 = Math.max(0, sx), y0 = Math.max(0, sy);
   sw = Math.min(vw, sx + sw) - x0; sh = Math.min(vh, sy + sh) - y0; sx = x0; sy = y0;
   if (sw < 16 || sh < 16) return null;
-  const k = Math.min(1, 1280 / sw), c = ext ? roiE : roiC;
-  c.width = Math.round(sw * k); c.height = Math.round(sh * k);
-  c.getContext('2d', { willReadFrequently: true }).drawImage(vid, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  const c = ext ? roiE : roiC, k = Math.min(1, 1280 / Math.max(sw, sh)), w = Math.round(sw * k), h = Math.round(sh * k);
+  if (!vert) { c.width = w; c.height = h; }
+  else { c.width = h; c.height = w; }
+  const x = c.getContext('2d', { willReadFrequently: true });
+  /* Dik marka: kəsik 90° sola döndərilir ki, yazı üfüqi olsun; tərsə düşən sətri bucaq modeli özü çevirir */
+  if (vert) x.setTransform(0, -1, 1, 0, 0, w);
+  x.drawImage(vid, sx, sy, sw, sh, 0, 0, w, h);
+  x.setTransform(1, 0, 0, 1, 0, 0);
   return c;
 }
 async function loop() {
@@ -1281,13 +1425,15 @@ async function stable(r) {
   try { const ext = grabROI(1); if (ext) meta = await ocr.readMeta(ext); } catch (e) { console.error(e); }
   if (!cam.on || gen !== cam.gen) return;
   Object.assign(r, meta);
-  const P = db.prod, vw = volWarn(r.c, r.co, P.v), other = elsewhere(r.s, r.n);
+  const near = nearProd(r.s, r.n), P = near ? { p: near.p, v: near.v } : db.prod, vw = volWarn(r.c, r.co, P.v), other = elsewhere(r.s, r.n);
+  const byNear = near && pkey(near.p, near.v) !== pkey(db.prod.p, db.prod.v);
   const sure = db.auto && r.k === 'new' && !r.fix && !r.auto && r.conf >= 0.85 && P.p && num(P.v) && !vw && !other.length;
   if (sure) {
     const it = addItem({ s: r.s, n: r.n, p: P.p, v: P.v, c: r.c, co: r.co, ty: r.ty }, 'cam');
     beep(1150); buzz(60);
     setStatus('Əlavə olundu. Növbəti markaya keçin.');
-    toast('Əlavə olundu: ' + r.s + ' ' + r.n, 'Geri al', () => removeItem(it.id));
+    if (byNear) setProd(P.p, P.v);
+    toast('Əlavə olundu: ' + r.s + ' ' + r.n + (byNear ? ' — ' + P.p + (P.v ? ' ' + fmtVol(P.v) + ' l' : '') : ''), 'Geri al', () => removeItem(it.id));
     cam.ignore = r.okey; cam.ignoreUntil = Date.now() + 1500; cam.paused = false;
     clearTimeout(cam.timer); cam.timer = setTimeout(loop, 120);
     return;
@@ -1299,10 +1445,13 @@ async function stable(r) {
   renderLetters(r);
   $('#candMeta').textContent = metaTxt(r.c, r.co, r.ty) || 'Markadakı həcm yazısı oxunmadı';
   $('#cName').value = P.p; $('#cVol').value = fmtVol(P.v); $('#cErr').textContent = '';
+  $('#cSug').hidden = !byNear; $('#cSug').innerHTML = byNear ? nearTxt(near) : '';
+  cPick.draw();
   candWarn();
   $('#cand').hidden = false; $('#tools').hidden = true; $('#autoTip').hidden = true;
   setStatus('Şəkillə müqayisə edin və təsdiqləyin');
-  $('#cand').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  /* Nömrə yuxarıda, kart altında; «Əlavə et» düymələri ekranın aşağısında yapışıq qalır */
+  $('.read').scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 function candWarn() {
   const r = cam.cand; if (!r) return;
@@ -1315,6 +1464,7 @@ function candWarn() {
   $('#candNote').textContent = w.join(' ');
 }
 $('#cVol').addEventListener('input', candWarn);
+const cPick = picker('#cName', '#cVol', '#cPick', () => candWarn());
 const VAR = { C: 'CÇ', Ç: 'ÇC', S: 'SŞ', Ş: 'ŞS', G: 'GĞ', Ğ: 'ĞG', O: 'OÖ', Ö: 'ÖO', U: 'UÜ', Ü: 'ÜU', I: 'Iİ', İ: 'İI', A: 'AƏ', E: 'EƏ', Ə: 'ƏAE' };
 function renderLetters(r) {
   const s0 = r.s0 || r.s, show = s0.length === 2 || /[CSGOUIÇŞĞÖÜİƏ]/.test(r.s);
@@ -1345,7 +1495,7 @@ function learnFix(a, b) {
 function hideCand() { $('#cand').hidden = true; $('#tools').hidden = false; $('#autoTip').hidden = false; cam.cand = null; }
 function candDone(key) {
   hideCand(); cam.ignore = key; cam.ignoreUntil = Date.now() + 1500; cam.paused = false; cam.hist = [];
-  if (cam.on) { setStatus('Növbəti markaya keçin'); clearTimeout(cam.timer); cam.timer = setTimeout(loop, 250); }
+  if (cam.on) { setStatus('Növbəti markaya keçin'); clearTimeout(cam.timer); cam.timer = setTimeout(loop, 250); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 }
 $('#candAdd').onclick = () => {
   const r = cam.cand; if (!r) return;
@@ -1361,6 +1511,15 @@ $('#candSkip').onclick = () => { if (cam.cand) { showCode(null); candDone(cam.ca
 $('#candEdit').onclick = () => {
   const r = cam.cand; if (!r) return;
   openEdit('cand', null, { s: r.s, n: r.n, p: $('#cName').value.trim(), v: parseVol($('#cVol').value), c: r.c, co: r.co, ty: r.ty });
+};
+function showVert() {
+  camBox.classList.toggle('vert', !!db.vert);
+  $('#btnRot').setAttribute('aria-pressed', String(!!db.vert));
+}
+$('#btnRot').onclick = () => {
+  db.vert = !db.vert; saveDB(); showVert();
+  cam.hist = []; fitVideo();
+  toast(db.vert ? 'Çərçivə dikinədir — butulkaya boyuna vurulmuş markalar üçün' : 'Çərçivə yanınadır');
 };
 $('#btnAuto').onclick = () => {
   db.auto = !db.auto; saveDB();
@@ -1406,7 +1565,11 @@ function renderPhoto() {
   $('#phTitle').textContent = n ? 'Şəkildə ' + n + ' nömrə tapıldı' : 'Nömrə tapılmadı';
   $('#phSub').textContent = n ? 'Hər sətri kəsiklə müqayisə edin. İçki hamısına yazılacaq.' : 'Markaya daha yaxından, işıqlı yerdə və kölgəsiz çəkin.';
   $('#phProd').hidden = !n;
-  $('#phName').value = db.prod.p; $('#phVol').value = fmtVol(db.prod.v);
+  const ns = photoRes.map(r => nearProd(r.s, r.n)).filter(Boolean), one = ns.length && ns.every(x => pkey(x.p, x.v) === pkey(ns[0].p, ns[0].v)) ? ns[0] : null;
+  const P = one || db.prod;
+  $('#phName').value = P.p; $('#phVol').value = fmtVol(P.v);
+  $('#phSug').hidden = !one; $('#phSug').innerHTML = one ? nearTxt(one) : '';
+  $('#phPick').hidden = !n; phPick.draw();
   $('#phList').innerHTML = photoRes.map((r, i) => '<li data-i="' + i + '"><input type="checkbox" aria-label="Seç"' + (hereDup(r.s, r.n) ? '' : ' checked') +
     '><img src="' + r.img + '" alt=""><div class="pf"><input class="ps up" maxlength="3" value="' + esc(r.s) + '" aria-label="Seriya" autocapitalize="characters"><input class="pn up" maxlength="10" inputmode="numeric" value="' +
     esc(r.n) + '" aria-label="Nömrə"></div><div class="tg"></div></li>').join('');
@@ -1439,6 +1602,7 @@ $('#phList').addEventListener('input', e => {
   photoTags();
 });
 $('#phVol').addEventListener('input', photoTags);
+const phPick = picker('#phName', '#phVol', '#phPick', () => photoTags());
 $('#phClose').onclick = () => $('#dlgPhoto').close();
 $('#phAdd').onclick = () => {
   const p = $('#phName').value.trim(), v = parseVol($('#phVol').value), perr = checkProd(p, v);
@@ -1544,7 +1708,7 @@ function exportLists(lists) {
 $('#btnExport').onclick = () => exportLists([cur()]);
 $('#btnAllX').onclick = () => exportLists(db.lists);
 $('#btnBackup').onclick = () => {
-  const data = { app: 'aksiz-skaner', v: 2, exported: Date.now(), cur: db.cur, lists: db.lists, prod: db.prod, recent: db.recent, fixes: db.fixes };
+  const data = { app: 'aksiz-skaner', v: 2, exported: Date.now(), cur: db.cur, lists: db.lists, prod: db.prod, recent: db.recent, fixes: db.fixes, catalog: db.catalog };
   deliver(new Blob([JSON.stringify(data)], { type: 'application/json' }), 'Aksiz_ehtiyat_' + stamp() + '.json', 'application/json');
 };
 $('#restorePick').addEventListener('change', async e => {
@@ -1564,9 +1728,71 @@ $('#restorePick').addEventListener('change', async e => {
     if (i < 0) db.lists.push(L); else if (L.updated > db.lists[i].updated) db.lists[i] = L;
   }
   Object.assign(db.fixes, cleanFixes(j.fixes));
-  saveDB(); refresh(); renderNames();
+  { const have = new Set(db.catalog.map(c => pkey(c.p, c.v))), jc = Array.isArray(j.catalog) ? j.catalog.filter(c => c && typeof c.p === 'string' && c.p.trim()).slice(0, 3000).map(c => ({ p: c.p.trim().slice(0, 80), v: num(c.v) })) : [];
+    for (const c of jc) if (!have.has(pkey(c.p, c.v))) { have.add(pkey(c.p, c.v)); db.catalog.push(c); } }
+  saveDB(); refresh();
   toast('Bərpa olundu: ' + add + ' yeni, ' + upd + ' yenilənmiş siyahı');
 });
+
+/* ---------- Kataloq faylı: Excel / CSV-dən içki adları ---------- */
+const HEAD_NAME = /(^|[\s(])(ad|adı|adi|içki|içkinin|icki|məhsul|məhsulun|mehsul|mal|malın|malin|name|product|brend|brand|наименование|название|товар)($|[\s).:,])/i;
+const HEAD_VOL = /(^|[\s(])(həcm|həcmi|hecm|litr|volume|tutum|объем|объём|литр)($|[\s).:,])/i;
+function splitNameVol(s) {
+  s = String(s || '').trim();
+  /* «Hennessy VS 0,35» və ya «Xan 500 ml»: sonda kəsr ədəd (vahidli və ya vahidsiz) və ya vahidli tam ədəd */
+  const m = s.match(/^(.*?)[\s,;]+(\d+[.,]\d+)\s*(ml|l|lt|litr)?\.?$/i) || s.match(/^(.*?)[\s,;]+(\d+)\s*(ml|l|lt|litr)\.?$/i);
+  if (m && m[1].trim()) { const v = parseVol(m[2] + (m[3] || '')); if (!isNaN(v)) return { p: m[1].trim(), v }; }
+  return { p: s, v: null };
+}
+function readCatalogRows(rows) {
+  let start = 0, ci = 0, cv = -1;
+  for (let r = 0; r < Math.min(5, rows.length); r++) {
+    const row = rows[r].map(c => String(c == null ? '' : c).trim());
+    const a = row.findIndex(c => c && !/\d/.test(c) && HEAD_NAME.test(c));
+    if (a >= 0) { ci = a; cv = row.findIndex(c => c && HEAD_VOL.test(c)); start = r + 1; break; }
+  }
+  if (!start) cv = 1;   /* başlıq yoxdursa: A — ad, B — həcm */
+  const out = [];
+  for (const r of rows.slice(start)) {
+    let p = String(r[ci] == null ? '' : r[ci]).trim().replace(/\s+/g, ' '), v = cv >= 0 ? parseVol(r[cv]) : NaN;
+    if (!p || /^[\d\s.,]+$/.test(p) || p.length > 80) continue;
+    if (isNaN(v)) { const sv = splitNameVol(p); p = sv.p; v = sv.v == null ? NaN : sv.v; }
+    out.push({ p, v: isNaN(v) ? null : v });
+  }
+  return out;
+}
+function renderCat() {
+  const all = catalog().length, f = db.catalog.length;
+  $('#catInfo').textContent = 'Kataloqda ' + all + ' içki' + (f ? ' (' + f + '-i fayldan)' : '') + '. Ad yazanda buradan təklif çıxır.';
+  $('#catClear').hidden = !f;
+}
+$('#catPick').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  let rows = [];
+  try {
+    if (/\.(csv|txt)$/i.test(f.name)) {
+      /* Mətn faylı: «;» və ya tab ilə sütunlar; vergüllə olanda yalnız birinci vergül ayırır (0,75 kimi həcm pozulmasın) */
+      const t = (await f.text()).replace(/^\uFEFF/, ''), d = t.includes(';') ? ';' : t.includes('\t') ? '\t' : ',';
+      rows = t.split(/\r?\n/).map(l => { if (d !== ',') return l.split(d); const m = l.match(/^(.*?)(?:(?<!\d),|,(?!\d))(.*)$/); return m ? [m[1], m[2]] : [l]; });
+    } else {
+      if (!window.XLSX) throw new Error('Excel modulu yüklənməyib');
+      const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+      rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' });
+    }
+  } catch (err) { toast('Fayl oxunmadı'); return; }
+  const got = readCatalogRows(rows), have = new Set(db.catalog.map(c => pkey(c.p, c.v))), fresh = [];
+  for (const c of got) { const k = pkey(c.p, c.v); if (!have.has(k)) { have.add(k); fresh.push(c); } }
+  if (!got.length) { toast('Faylda içki adı tapılmadı'); return; }
+  if (!fresh.length) { toast('Fayldakı içkilər kataloqda artıq var'); return; }
+  db.catalog = db.catalog.concat(fresh).slice(0, 3000);
+  saveDB(); renderCat();
+  toast('Kataloqa ' + fresh.length + ' içki əlavə olundu');
+});
+$('#catClear').onclick = async () => {
+  if (!await ask('Fayldan yüklənən içkilər', db.catalog.length + ' içki kataloqdan silinsin? Siyahılardakı adlar qalır.', 'Sil')) return;
+  db.catalog = []; saveDB(); renderCat(); toast('Fayldan yüklənən içkilər silindi');
+};
 
 /* ---------- Oflayn iş və model yükləmə ---------- */
 function setEng(t, cls) { const e = $('#eng'); e.textContent = t; e.className = 'chip' + (cls ? ' ' + cls : ''); }
@@ -1613,7 +1839,7 @@ for (const t of ['gesturestart', 'gesturechange', 'gestureend']) document.addEve
 loadDB();
 saveDB();
 $('#btnAuto').setAttribute('aria-pressed', String(db.auto));
-renderNames();
+showVert();
 refresh();
 show((location.hash || '#skan').slice(1), true);
 function artMode() {

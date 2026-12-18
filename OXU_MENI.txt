@@ -1,71 +1,96 @@
-AKSİZ SKANER — quraşdırma və istifadə
-====================================
+AKSİZ SKANER — quraşdırma və istifadə (versiya 9)
+================================================
 
-Bu qovluq hazır veb tətbiqdir. Telefonda işləməsi üçün onu bir dəfə HTTPS
-ünvanına yerləşdirmək lazımdır. Skan olunan nömrələr heç bir serverə
-göndərilmir: oxuma da, siyahı da telefonun öz içində qalır. Serverdə yalnız
-proqramın faylları durur.
-
-
-1. YERLƏŞDİRMƏ (birini seçin, kompüterdən edilir)
--------------------------------------------------
-A) GitHub Pages (pulsuz)
-   1. github.com-da hesab açın və yeni repo yaradın (Public).
-   2. "Add file" -> "Upload files" ilə bu qovluğun İÇİNDƏKİ hər şeyi
-      (index.html, sw.js, manifest.webmanifest, vendor, models, fonts,
-      icons, licenses ...) qovluq quruluşunu saxlayaraq yükləyin.
-   3. Settings -> Pages -> Branch: main, qovluq: / (root) -> Save.
-   4. 1-2 dəqiqə sonra ünvan: https://<istifadəçi-adı>.github.io/<repo-adı>/
-
-B) Netlify Drop (pulsuz)
-   1. https://app.netlify.com/drop ünvanını açın, pulsuz hesabla daxil olun.
-   2. Bu qovluğu səhifəyə sürüşdürüb buraxın.
-   3. https://....netlify.app ünvanı veriləcək.
-
-C) İdarənin öz veb serveri — yalnız HTTPS ilə (kamera HTTPS olmadan açılmır).
+Bu qovluq hazır veb tətbiqdir. Telefonda işləməsi üçün HTTPS ünvanına
+(məsələn GitHub Pages) yerləşdirilir. Skan olunan nömrələr heç bir serverə
+göndərilmir: oxuma da, siyahılar da telefonun öz içində qalır.
 
 
-2. TELEFONDA QURAŞDIRMA (hər əməkdaş bir dəfə)
-----------------------------------------------
-1. Ünvanı Wi-Fi ilə açın. Yuxarıda "Hazırdır" yazısını gözləyin
-   (ilk dəfə təxminən 28 MB yüklənir).
-2. Ana ekrana əlavə edin:
-   - iPhone (Safari): Paylaş düyməsi -> "Ana ekrana əlavə et".
-   - Android (Chrome): ⋮ menyu -> "Ana ekrana əlavə et" və ya "Tətbiqi quraşdır".
-3. Ana ekrandakı ikonla tətbiqi bir dəfə İNTERNETLƏ açın və yenə "Hazırdır"
-   yazısını gözləyin (iPhone ana ekran tətbiqi üçün faylları ayrıca yükləyir).
-   Bundan sonra internetsiz işləyir.
+1. YERLƏŞDİRMƏ
+--------------
+GitHub-da public repo yaradın, bu qovluğun İÇİNDƏKİ hər şeyi yükləyin,
+Settings -> Pages -> "Deploy from a branch", main, / (root) -> Save.
+Ünvan: https://<istifadəçi-adı>.github.io/<repo-adı>/
 
-Tələblər: iPhone — iOS 16.4 və daha yeni; Android — Chrome-un son versiyası.
+YENİLƏMƏ: dəyişən faylları (adətən index.html və sw.js) repoya eyni adla
+yenidən yükləyin ("Add file" -> "Upload files" -> "Commit changes").
+Qovluqdakı fayllar (fonts/, licenses/…) həmin qovluğun içinə yüklənir;
+sw.js həmişə ən sonda yüklənsin.
+Telefonda tətbiqi internetlə bir dəfə açıb bağlayın, yenidən açanda yeni
+versiya işləyəcək. Bundan sonrakı yeniləmələrdə "Yenilə" düyməsi çıxır.
+Telefondakı siyahılar yeniləmədə itmir.
+
+
+2. TELEFONDA QURAŞDIRMA
+-----------------------
+1. Ünvanı Wi-Fi ilə açın, yuxarıda "Hazırdır" yazısını gözləyin (~26 MB).
+2. iPhone: Paylaş -> "Ana ekrana əlavə et". Android: ⋮ -> "Ana ekrana əlavə et".
+3. Ana ekrandakı ikonla bir dəfə internetlə açın. Sonra internetsiz işləyir.
+Tələblər: iPhone — iOS 16.4 və yeni; Android — Chrome-un son versiyası.
 
 
 3. İSTİFADƏ
 -----------
-- "Kameranı aç": telefonu markaya 10-15 sm yaxın tutun, seriya və nömrəni
-  ağ çərçivənin ortasına salın. Nömrə 2-3 kadrda eyni oxunanda ekranda böyük
-  görünür və kəsiyi göstərilir — müqayisə edib "Əlavə et" basın.
-  Səhvdirsə "Düzəlt", lazım deyilsə "Keç".
-- "Avtomatik əlavə et": yalnız tam aydın oxunan yeni format (3 hərf + 8
-  rəqəm) nömrələri təsdiqsiz yazır; qalanları yenə təsdiq istəyir.
-- "Şəkildən": çəkilmiş və ya qalereyadakı şəkildəki bütün nömrələri birdən
-  oxuyur. Hər sətri kəsiklə müqayisə edib əlavə edin.
-- "Əl ilə yaz": oxunmayan markanı əllə əlavə etmək üçün.
-- Təkrar marka siyahıya ikinci dəfə yazılmır, xəbərdarlıq çıxır.
-- Siyahıda karandaş — düzəltmək, çarpaz — silmək ("Geri qaytar" ilə bərpa olunur).
-- "Excel-ə çıxar": telefonda paylaşma pəncərəsi açılır (WhatsApp, poçt,
-  Fayllar). Faylda iki vərəq var: "Markalar" (№, Seriya, Nömrə, Tarix, Saat,
-  Mənbə) və "Xülasə" (seriyalar üzrə say). Nömrələr mətn kimi yazılır, öndəki
-  sıfırlar itmir.
+Aşağıda üç bölmə var: Skan, Siyahı, Siyahılar.
+
+SKAN
+- Yuxarıdakı "İçki" sətrinə toxunub içkinin adını və həcmini seçin
+  (məs. Mamedoff, 0,75). Seçim yadda qalır və növbəti markalara yazılır.
+- "Kameranı aç": markanın yazılı hissəsini (4 sətir) çərçivəyə salın.
+  Marka butulkaya boyuna vurulubsa, kameranın sağ aşağı küncündəki düymə
+  çərçivəni dikinə çevirir (seçim yadda qalır, yenə basanda yana qayıdır).
+  Proqram nömrəni, markadakı həcm yazısını ("0,250 litrədək") və növü
+  ("Daxili istehsal") oxuyur, kəsiyi göstərir.
+- Təsdiq kartında ad və həcmi dəyişmək olar, sonra "Əlavə et".
+- İçki adının altında son işlənən içkilər düymə kimi görünür: birinə
+  toxunmaq ad və həcmi birdən yazır. Adın 2-3 hərfini yazanda ("mam")
+  uyğun içkilər qalır. Ə, ş, ç kimi hərfləri yazmaq şərt deyil ("serab"
+  "Şərab"ı tapır).
+- Yaxın nömrə: eyni seriyada yaxın nömrəli (fərq 300-ə qədər) marka hər
+  hansı siyahıda içki adı ilə artıq varsa, kart həmin içkini özü yazır və
+  "Yaxın nömrəyə görə: …" göstərir. Eyni partiyanın markaları ardıcıl
+  nömrəli olur. Düz deyilsə, başqa içkiyə toxunun.
+- Əlavə olunan markanın içkisi yuxarıdakı "İçki" seçiminə keçir, növbəti
+  markalara o yazılır.
+- Köhnə 2 hərfli markada seriya hərfləri düymə kimi görünür: hərf səhv
+  oxunubsa (Ç/C, Ş/S…), üstünə toxunun. Düzəliş yadda qalır.
+- Xəbərdarlıqlar:
+  * şüşənin həcmi markadakı həddən böyükdürsə — "Həcm uyğun deyil";
+  * nömrə başqa siyahıda da varsa — siyahının adı və sıra nömrəsi;
+  * nömrə bu siyahıda artıq varsa — ikinci dəfə yazılmır.
+- "Avto": yalnız tam aydın oxunan, xəbərdarlıqsız markalar təsdiqsiz
+  yazılır; qalanları yenə təsdiq istəyir. Yaxın nömrəyə görə içki tapılsa,
+  o yazılır və bildirişdə göstərilir.
+- "Şəkildən": bir şəkildəki bütün markaları birdən oxuyur.
+- "Əl ilə": oxunmayan markanı əllə yazmaq üçün.
+
+SİYAHI
+- Açıq siyahının markaları, içkilər üzrə say, xəbərdarlıqların sayı.
+- Axtarış: nömrə və ya içkinin adı ilə.
+- Karandaş — düzəltmək, çarpaz — silmək ("Geri qaytar" ilə bərpa olunur).
+- "Excel-ə çıxar": "Markalar" (№, Seriya, Nömrə, İçkinin adı, Həcm,
+  Markada həcm, Marka növü, Xəbərdarlıq, Tarix, Saat, Mənbə) və "Xülasə"
+  (içkilər və seriyalar üzrə say) vərəqləri.
+
+SİYAHILAR
+- "Yeni siyahı": adını yazın (obyekt, ünvan, tarix…). Köhnə siyahılar
+  silinmir, adı ilə saxlanır; toxunub açmaq olar.
+- "⋯" menyusu: Aç, Excel-ə çıxar, Adını dəyiş, Siyahını sil.
+- "Hamısını bir Excel faylına çıxar": hər siyahı ayrı vərəqdə.
+- "Ehtiyat nüsxə": bütün siyahıları (və içki kataloqunu) bir fayla yazır;
+  başqa telefonda "Fayldan bərpa et" ilə geri yüklənir.
+- "İçki kataloqu": ad yazanda təklif olunan içkilər. Bütün siyahılardakı
+  adlar özü düşür. "Excel-dən yüklə" ilə hazır siyahı da əlavə etmək olar
+  (.xlsx, .xls, .csv, .txt): A sütununda içkinin adı, B sütununda həcmi
+  (0,5 və ya 0,5 l). Başlıq sətri olsa da olar; təkrarlar düşmür.
+  "Yüklənəni sil" yalnız fayldan gələnləri silir.
 
 
 4. VACİB
 --------
-- Siyahı yalnız həmin telefonda saxlanılır. Brauzer məlumatları silinərsə,
-  siyahı da silinir — işi bitirən kimi Excel-ə çıxarın.
-- Oxuma 100% deyil (məsələn 6 ilə 8 qarışa bilər). Ona görə hər nömrə
-  kəsiyi ilə birlikdə göstərilir — təsdiqləməzdən əvvəl baxın.
-- Köhnə 2 hərfli markalar üçün nömrədə 6-9 rəqəm qəbul olunur və "köhnə"
+- Siyahılar yalnız həmin telefonda saxlanılır. Brauzer məlumatları
+  silinərsə, onlar da silinir — vaxtaşırı "Ehtiyat nüsxə" çıxarın.
+- Oxuma 100% deyil (məs. 6 ilə 8 qarışa bilər). Ona görə hər nömrə
+  kəsiyi ilə göstərilir — təsdiqləməzdən əvvəl baxın.
+- Köhnə 2 hərfli markalarda nömrədə 6-9 rəqəm qəbul olunur və "köhnə"
   işarəsi ilə göstərilir.
-- Yeniləmə: faylları yenisi ilə əvəz edin və sw.js faylındakı VERSION
-  dəyərini dəyişin (məs. aksiz-skaner-v2). Telefonlar növbəti açılışda
-  yeni versiyanı götürəcək.

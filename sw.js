@@ -1,6 +1,6 @@
 /* Aksiz Skaner — oflayn iş üçün service worker.
    Qabıq faylları quraşdırmada, böyük model faylları ilk istifadədə keşə yazılır. */
-const VERSION = 'aksiz-skaner-v7';
+const VERSION = 'aksiz-skaner-v9';
 const SHELL = [
   './',
   'index.html',
@@ -11,7 +11,9 @@ const SHELL = [
   'icons/apple-touch-icon.png',
   'vendor/ort.wasm.min.js',
   'vendor/ort-wasm-simd-threaded.mjs',
-  'vendor/xlsx.mini.min.js'
+  'vendor/xlsx.mini.min.js',
+  'fonts/inter-latin-wght-normal.woff2',
+  'fonts/inter-latin-ext-wght-normal.woff2'
 ];
 
 /* Böyük fayllar (~26 MB). Yeniləmədə köhnə keşdən köçürülür ki, yenidən yüklənməsin.
